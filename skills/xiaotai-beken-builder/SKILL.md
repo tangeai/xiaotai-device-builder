@@ -21,12 +21,28 @@ only when its board, SDK and binary identities match.
 
 ## Working in the XiaoTai firmware repository
 
-For a task targeting `tangeai/xiaotai`, read the checkout's `AGENTS.md` and
-`ARCHITECTURE.md`. Run `python3 tools/build.py --list-boards`, match the board
-ID and variant to its manifest under `boards/`, then follow that board's guide
-for the SDK and toolchain. From the repository root, validate with
-`python3 tools/build.py --validate` and build with
-`python3 tools/build.py --board <board-id>`. Use the manifest-selected Beken project for an existing board. The probe and SDK selection below also support new ports.
+In `tangeai/xiaotai`, read the checkout's `AGENTS.md` and `ARCHITECTURE.md`.
+Select the board and variant with `python3 tools/build.py --list-boards`; match
+the PCB and fitted peripherals against the manifest's Hardware IR or probe report.
+Run `python3 tools/build.py --validate`, then preview the selected native
+project with `python3 tools/build.py --board <id> --variant <variant> --dry-run`.
+Build by repeating that command without `--dry-run`.
+
+Read the selected board's SDK pin and apply its platform patches through the
+firmware build dispatcher. The standalone probe baseline below is for new
+ports. Preserve the board's calibration data when following its flashing guide.
+
+For media or buffering changes, follow `docs/product/MEDIA_CONTRACT.md`, replay
+the shared policy tests in `tools/tests/test_media_queue_policy.py`, and build
+each affected board. For UI or key behavior, use the interaction and layout
+profiles in the selected variant. Run `bash tools/check.sh` for behavior
+changes and record board-specific hardware checks separately.
+
+For protocol changes, pin `tangeai/tirtc-server-example` as well as the firmware
+revision. Read the matching spec under `thing-connect/`, including
+`device-room.md` for rooms and `device-recognition.md` for recognition.
+Check the public fields in `api-reference.md` and the corresponding service
+or Linux C simulator for the behavior under investigation.
 
 ## 1. Establish the target
 

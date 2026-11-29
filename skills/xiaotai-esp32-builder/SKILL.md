@@ -12,12 +12,29 @@ past build as proof for a new artifact.
 
 ## Working in the XiaoTai firmware repository
 
-For a task targeting `tangeai/xiaotai`, read the checkout's `AGENTS.md` and
-`ARCHITECTURE.md`. Run `python3 tools/build.py --list-boards`, match the board
-ID and variant to its manifest under `boards/`, then follow that board's guide
-for the SDK and toolchain. From the repository root, validate with
-`python3 tools/build.py --validate` and build with
-`python3 tools/build.py --board <board-id>`. Use that checkout's ESP-IDF activation script and version pin. The managed Kit setup below applies to standalone ports.
+In `tangeai/xiaotai`, read the checkout's `AGENTS.md` and `ARCHITECTURE.md`.
+Select the board and variant with `python3 tools/build.py --list-boards`; match
+the PCB and fitted peripherals against the manifest's Hardware IR or probe report.
+Run `python3 tools/build.py --validate`, then preview the selected native
+project with `python3 tools/build.py --board <id> --variant <variant> --dry-run`.
+Build by repeating that command without `--dry-run`.
+
+Activate the firmware checkout's pinned ESP-IDF with
+`. tools/activate_esp_idf.sh` and verify `idf.py --version` before building.
+Use its target-specific TiRTC SDK. The standalone Device Kit has its own IDF
+and SDK pins; the Kit generation steps below apply to standalone projects.
+
+For media or buffering changes, follow `docs/product/MEDIA_CONTRACT.md`, replay
+the shared policy tests in `tools/tests/test_media_queue_policy.py`, and build
+each affected board. For UI or key behavior, use the interaction and layout
+profiles in the selected variant. Run `bash tools/check.sh` for behavior
+changes and record board-specific hardware checks separately.
+
+For protocol changes, pin `tangeai/tirtc-server-example` as well as the firmware
+revision. Read the matching spec under `thing-connect/`, including
+`device-room.md` for rooms and `device-recognition.md` for recognition.
+Check the public fields in `api-reference.md` and the corresponding service
+or Linux C simulator for the behavior under investigation.
 
 ## 1. Establish the platform and inputs
 
@@ -36,8 +53,8 @@ for the SDK and toolchain. From the repository root, validate with
    Clone or download it only when the user authorizes that external write.
    Read the exact business documents routed by `workflow.md`.
 4. Run Doctor for the exact target and SDK package. Managed generation currently
-   automates ESP32-S3. For ESP32-P4 use the published `tirtc-esp32p4-kit`
-   (the XiaoTai P4 reference firmware with hosted C6 Wi-Fi and LVGL UI): copy it
+   automates ESP32-S3. For standalone ESP32-P4 generation, first check the release status of `tirtc-esp32p4-kit`
+   (the XiaoTai P4 reference firmware with hosted C6 Wi-Fi and LVGL UI). Once its archive and checksum are available, copy it
    with `create_esp32_project.py --target esp32p4`, build with the RISC-V
    toolchain on ESP-IDF 5.5.4, and never link the S3 archive into a P4 image.
 

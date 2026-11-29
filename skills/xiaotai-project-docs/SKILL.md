@@ -13,7 +13,12 @@ area when the repository defines one.
 
 For `tangeai/xiaotai`, match the board ID and variant in `boards/` to its guide
 in `docs/boards/`. Use that guide for supported call modes, flash images and
-toolchain requirements. Pair Chinese pages with their existing English counterparts.
+toolchain requirements. For release or download updates, use
+`docs/development/release-policy.md` and `.github/release_notes_template.md`.
+Verify each board/variant BIN, checksum and validation scope against the release.
+Pair Chinese pages with their existing English counterparts. For public protocol
+fields, verify the matching revision of `tangeai/tirtc-server-example` under
+`thing-connect/`; use the firmware board guide to establish device support.
 
 ## Establish the contract
 
