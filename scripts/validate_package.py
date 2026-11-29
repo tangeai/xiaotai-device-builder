@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the distributable TiRTC Device Builder package without dependencies."""
+"""Validate the distributable XiaoTai Device Builder package without dependencies."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN_MANIFEST = ROOT / ".codex-plugin" / "plugin.json"
 NPM_MANIFEST = ROOT / "package.json"
-PACKAGE_NAME = "tirtc-device-builder"
+PACKAGE_NAME = "xiaotai-device-builder"
 SEMVER = re.compile(
     r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
     r"(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$"
@@ -115,10 +115,10 @@ def validate_npm_package(errors: list[str]) -> None:
 
     binary = package.get("bin")
     if not isinstance(binary, dict) or binary.get(PACKAGE_NAME) != (
-        "bin/tirtc-device-builder.js"
+        "bin/xiaotai-device-builder.js"
     ):
-        error(errors, "npm bin must expose bin/tirtc-device-builder.js")
-    cli = ROOT / "bin" / "tirtc-device-builder.js"
+        error(errors, "npm bin must expose bin/xiaotai-device-builder.js")
+    cli = ROOT / "bin" / "xiaotai-device-builder.js"
     if not cli.is_file():
         error(errors, "missing npm CLI")
     elif cli.stat().st_mode & 0o111 == 0:
@@ -202,7 +202,7 @@ def validate_skills(errors: list[str]) -> None:
                     f"{openai_yaml.relative_to(ROOT)} default prompt must mention ${name}",
                 )
 
-        if skill_dir.name == "tirtc-esp32-builder":
+        if skill_dir.name == "xiaotai-esp32-builder":
             for relative in (
                 "knowledge/board-registry.json",
                 "scripts/board_registry.py",
@@ -214,7 +214,7 @@ def validate_skills(errors: list[str]) -> None:
             ):
                 if not (skill_dir / relative).is_file():
                     error(errors, f"{skill_dir.relative_to(ROOT)} is missing {relative}")
-        if skill_dir.name == "tirtc-beken-builder":
+        if skill_dir.name == "xiaotai-beken-builder":
             for relative in (
                 "scripts/bk_probe_report.py",
                 "scripts/doctor.py",

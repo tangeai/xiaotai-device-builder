@@ -1,9 +1,9 @@
 ---
-name: tirtc-beken-builder
+name: xiaotai-beken-builder
 description: Diagnose, port, build, flash, and validate XiaoTai/TiRTC firmware for BK7258, BK7259, and closely related Beken boards using an official Beken SDK project, board evidence, and on-device probes. Use for display/touch, microphone/speaker, Flash/RAM, media/AEC capability, or XiaoTai H5/AI/call integration; exclude ESP32 projects and unsupported guesswork from a SoC name alone.
 ---
 
-# TiRTC Beken Builder
+# XiaoTai Beken Builder
 
 Turn a physical BK board into an evidence-backed XiaoTai port. A probe report is
 the boundary between documentation hypotheses and what the exact firmware saw on
@@ -18,6 +18,15 @@ Read [LCKFB BK7258 lessons](references/lckfb-bk7258-lessons.md) before porting
 XiaoTai/TiRTC to BK7258, reviewing a BK7258 product project, or accepting its
 build. Apply the gates to the target's evidence; copy the case-study constants
 only when its board, SDK and binary identities match.
+
+## Working in the XiaoTai firmware repository
+
+For a task targeting `tangeai/xiaotai`, read the checkout's `AGENTS.md` and
+`ARCHITECTURE.md`. Run `python3 tools/build.py --list-boards`, match the board
+ID and variant to its manifest under `boards/`, then follow that board's guide
+for the SDK and toolchain. From the repository root, validate with
+`python3 tools/build.py --validate` and build with
+`python3 tools/build.py --board <board-id>`. Use the manifest-selected Beken project for an existing board. The probe and SDK selection below also support new ports.
 
 ## 1. Establish the target
 

@@ -1,14 +1,48 @@
-# TiRTC Device Builder
+# XiaoTai Device Builder
 
-TiRTC Device Builder 用于把 ESP32-S3/ESP32-P4 和 BK7258/BK7259 开发板接入 TiRTC。输入可以只有开发板型号，也可以包含原理图、BSP、引脚表和外设示例。安装后的 Agent Skill 会先检查环境、整理有依据的硬件事实，再生成或移植独立工程并完成板级适配和编译。烧录和实机验证只有在开发者明确给出目标串口并授权后才会执行。
+XiaoTai Device Builder 用于把 ESP32-S3/ESP32-P4 和 BK7258/BK7259 开发板接入 TiRTC。输入可以只有开发板型号，也可以包含原理图、BSP、引脚表和外设示例。安装后的 Agent Skill 会先检查环境、整理有依据的硬件事实，再生成或移植独立工程并完成板级适配和编译。烧录和实机验证只有在开发者明确给出目标串口并授权后才会执行。
+
+## npm 包迁移 / npm package migration
+
+新包发布后，请将脚本和 CI 中的包名及命令名从 `tirtc-device-builder` 改为 `xiaotai-device-builder`。旧包永久停止维护，后续修复和升级只发布到新包。已有工具链继续使用 `~/.tirtc-device-builder`。
+
+Once the new package is published, replace `tirtc-device-builder` with `xiaotai-device-builder` in scripts and CI, both as the npm package and as the CLI command. The old package is permanently retired. All future fixes and upgrades will ship under the new name. The managed toolchain continues to use `~/.tirtc-device-builder`.
+
+使用 npx 可直接运行 / For npx users:
+
+```bash
+npx --yes xiaotai-device-builder@latest --version
+```
+
+全局安装用户先验证新命令，再移除旧包 / For global installs, verify the new command before removing the old package:
+
+```bash
+npm install --global xiaotai-device-builder@latest
+xiaotai-device-builder --version
+npm uninstall --global tirtc-device-builder
+```
+
+### Skill 调用名迁移 / Skill invocation changes
+
+| 旧调用名 / Previous | 新调用名 / New | 安装目标 / Install target |
+|---|---|---|
+| `$tirtc-esp32-builder` | `$xiaotai-esp32-builder` | `esp32` |
+| `$tirtc-beken-builder` | `$xiaotai-beken-builder` | `beken` |
+| `$tirtc-project-docs` | `$xiaotai-project-docs` | `docs` |
+
+用新包重新安装所需 Skill，例如 `npx --yes xiaotai-device-builder@latest install esp32`。沿用原来的 `--client` 或 `--skills-dir` 参数。按上表更新提示词后打开新会话。验证新版后，可将旧 Skill 目录移出客户端的搜索路径，以保留本地修改。
+
+Install each Skill you use with the new package, for example `npx --yes xiaotai-device-builder@latest install esp32`. Reuse your previous `--client` or `--skills-dir` options. Update your prompts using the table above and start a new session. After verifying the new Skills, move the old directories outside the client's Skill search path to preserve local edits.
+
+## 支持的 Skill
 
 当前仓库提供两个平台 Skill 和一个项目文档 Skill：
 
 | Skill | 平台 | 主要用途 |
 |---|---|---|
-| `tirtc-esp32-builder` | ESP32-S3 / ESP32-P4、ESP-IDF 5.5.x | 板型识别、Hardware IR、工程生成/移植、H5/AI/设备互呼/微信 VoIP、AEC 门禁、编译烧录和分层验收 |
-| `tirtc-beken-builder` | BK7258 / BK7259、Beken Armino | 运行时硬件探测、显示/触摸/音频/内存能力判定、小钛业务移植与实机验收 |
-| `tirtc-project-docs` | TiRTC / 小钛多开发板项目 | 快速体验、架构、贡献、板卡、构建烧录和音视频参数文档；中文版确认后同步英文版 |
+| `xiaotai-esp32-builder` | ESP32-S3 / ESP32-P4、ESP-IDF 5.5.x | 板型识别、Hardware IR、工程生成/移植、H5/AI/设备互呼/微信 VoIP、AEC 门禁、编译烧录和分层验收 |
+| `xiaotai-beken-builder` | BK7258 / BK7259、Beken Armino | 运行时硬件探测、显示/触摸/音频/内存能力判定、小钛业务移植与实机验收 |
+| `xiaotai-project-docs` | TiRTC / 小钛多开发板项目 | 快速体验、架构、贡献、板卡、构建烧录和音视频参数文档；中文版确认后同步英文版 |
 
 BK7258 多媒体项目固定从 Beken 官方 Gitee `bk_avdk_smp` 的
 `release/v3.1.1.8` tag、commit
@@ -18,9 +52,9 @@ BK7258 多媒体项目固定从 Beken 官方 Gitee `bk_avdk_smp` 的
 
 H5/AI 的 ESP32-S3 托管模板、协议文档和 TiRTC SDK 已打包在独立的 ESP32 Device Kit 中，安装时会自动下载并校验。ESP32 示例源码由本仓库的 `kit-src/` 维护；设备互呼或微信 VoIP 的移植可参考其中的独立示例。ESP32-P4 使用独立发布的 `tirtc-esp32p4-kit`（小钛 P4 参考固件：hosted C6 Wi-Fi + LVGL UI + 摄像头 + P4 SDK 2.5.0），通过生成器 `--target esp32p4` 复制生成，不能复用 S3 预编译库。
 
-- npm 包：[tirtc-device-builder](https://www.npmjs.com/package/tirtc-device-builder)
-- GitHub 仓库：[tangeai/tirtc-device-builder](https://github.com/tangeai/tirtc-device-builder)
-- ESP32 Device Kit：[kit-esp32s3-v1.1.7](https://github.com/tangeai/tirtc-device-builder/releases/tag/kit-esp32s3-v1.1.7)
+- npm 包：[xiaotai-device-builder](https://www.npmjs.com/package/xiaotai-device-builder)
+- GitHub 仓库：[tangeai/xiaotai-device-builder](https://github.com/tangeai/xiaotai-device-builder)
+- ESP32 Device Kit：[kit-esp32s3-v1.1.7](https://github.com/tangeai/xiaotai-device-builder/releases/tag/kit-esp32s3-v1.1.7)
 - ESP32-P4 Device Kit：`tirtc-esp32p4-kit`（首次发布前以 `kit-esp32p4-v*` tag 发布的 GitHub Release 为准）
 
 文档导航：
@@ -53,18 +87,18 @@ npm --version
 ESP32 使用托管安装，它会同时准备 Skill、Device Kit、ESP-IDF 和工具链：
 
 ```bash
-npx --yes tirtc-device-builder@latest setup esp32 --install
+npx --yes xiaotai-device-builder@latest setup esp32 --install
 ```
 
 默认安装到 Codex。使用其他客户端时增加 `--client`，例如：
 
 ```bash
-npx --yes tirtc-device-builder@latest setup esp32 --install --client qwen-code
+npx --yes xiaotai-device-builder@latest setup esp32 --install --client qwen-code
 ```
 
 这条命令会：
 
-- 把 `tirtc-esp32-builder` 安装到所选 Agent 客户端的 Skill 目录；
+- 把 `xiaotai-esp32-builder` 安装到所选 Agent 客户端的 Skill 目录；
 - 下载 ESP32 Device Kit 并校验 SHA-256；
 - 复用当前可用的 ESP-IDF 5.5.x，找不到时安装 ESP-IDF 5.5.4；
 - 安装 Espressif 管理的 ESP32-S3 工具链；
@@ -78,23 +112,23 @@ npx --yes tirtc-device-builder@latest setup esp32 --install --client qwen-code
 ```text
 OVERALL: PASS
 SETUP: READY
-Start a new Codex session, then ask it to use tirtc-esp32-builder.
+Start a new Codex session, then ask it to use xiaotai-esp32-builder.
 ```
 
 如果看到 `OVERALL: NEEDS_SETUP`、`MISS` 或 `FAIL`，先看[常见问题](#常见问题)。
 
 #### Beken
 
-BK7258/BK7259 安装 `tirtc-beken-builder`：
+BK7258/BK7259 安装 `xiaotai-beken-builder`：
 
 ```bash
-npx --yes tirtc-device-builder@latest install beken
+npx --yes xiaotai-device-builder@latest install beken
 ```
 
 默认安装到 Codex。其他客户端使用同一个 `--client` 参数，例如：
 
 ```bash
-npx --yes tirtc-device-builder@latest install beken --client qwen-code
+npx --yes xiaotai-device-builder@latest install beken --client qwen-code
 ```
 
 Beken 当前没有 `setup beken` 托管环境命令，也没有公开的独立 BK Device
@@ -102,7 +136,7 @@ Kit；上面的命令只安装 Skill。SDK、工具链和板级工程仍由目�
 安装后可用固定的官方 SDK checkout 做只读检查：
 
 ```bash
-npx --yes tirtc-device-builder@latest doctor beken \
+npx --yes xiaotai-device-builder@latest doctor beken \
   --sdk-root /absolute/path/to/bk_avdk_smp
 ```
 
@@ -112,10 +146,10 @@ npx --yes tirtc-device-builder@latest doctor beken \
 #### 项目文档
 
 需要建立、检查或维护 TiRTC/小钛项目文档时，安装
-`tirtc-project-docs`：
+`xiaotai-project-docs`：
 
 ```bash
-npx --yes tirtc-device-builder@latest install docs
+npx --yes xiaotai-device-builder@latest install docs
 ```
 
 该 Skill 会先按仓库事实整理中文版，检查根文档导航、板卡目录、构建烧录说明、
@@ -132,10 +166,10 @@ Skill 通常在 Agent 会话启动时被发现。安装完成后，关闭当前�
 
 #### ESP32 接入提示词
 
-完整模板见 [ESP32 开发板接入提示词](skills/tirtc-esp32-builder/assets/developer-intake-prompt.md)。
+完整模板见 [ESP32 开发板接入提示词](skills/xiaotai-esp32-builder/assets/developer-intake-prompt.md)。
 
 ```text
-请使用 tirtc-esp32-builder Skill 完成这块开发板的 TiRTC 移植。
+请使用 xiaotai-esp32-builder Skill 完成这块开发板的 TiRTC 移植。
 
 开发板：
 - 厂商、完整型号、PCB/硬件版本：<填写>
@@ -163,7 +197,7 @@ Skill 通常在 Agent 会话启动时被发现。安装完成后，关闭当前�
 手头只有型号也可以开始：
 
 ```text
-$tirtc-esp32-builder
+$xiaotai-esp32-builder
 
 分析 <厂商> <完整型号> <PCB 版本>，目标是 H5 实时音视频、
 H5 对讲和 AI 双向对讲。
@@ -175,10 +209,10 @@ H5 对讲和 AI 双向对讲。
 
 #### Beken 接入提示词
 
-完整模板见 [Beken 开发板接入提示词](skills/tirtc-beken-builder/assets/developer-intake-prompt.md)。下面这段可以直接作为起点：
+完整模板见 [Beken 开发板接入提示词](skills/xiaotai-beken-builder/assets/developer-intake-prompt.md)。下面这段可以直接作为起点：
 
 ```text
-请使用 tirtc-beken-builder Skill 诊断并接入这块开发板。
+请使用 xiaotai-beken-builder Skill 诊断并接入这块开发板。
 
 - 厂商、完整型号、PCB 丝印/版本：<填写>
 - SoC：<BK7258/BK7259/未知>
@@ -202,7 +236,7 @@ Beken 的屏幕尺寸通常不能只靠总线扫描可靠识别。Skill 会结�
 新板卡、先做资料评审：
 
 ```text
-用户：$tirtc-esp32-builder
+用户：$xiaotai-esp32-builder
       这是 XX 厂商 ESP32-S3 Camera Board Rev.B，资料在 boards/xx-revb/。
       目标是 H5 音视频、AI 对讲、设备互呼和微信 VoIP；后三项必须 AEC。
       先识别板型、生成 Hardware IR 并告诉我还缺什么，不烧录。
@@ -216,7 +250,7 @@ Codex：我会先运行 Doctor，读取原理图/BSP/数据手册，生成 board
 同板型复用并完成真机验证：
 
 ```text
-用户：$tirtc-esp32-builder
+用户：$xiaotai-esp32-builder
       使用 boards/identity.json 匹配已验证板型，工程输出到 ports/xx-revb。
       允许构建和烧录 /dev/ttyACM0，验证 call 另一台设备和 wxcall。
 
@@ -432,7 +466,7 @@ sudo apt-get install -y git python3 python3-venv bash tar
 
 首次安装通常需要访问：
 
-- npm 官方 Registry，用于取得 `tirtc-device-builder`；
+- npm 官方 Registry，用于取得 `xiaotai-device-builder`；
 - GitHub Release，用于下载 ESP32 Device Kit；
 - Espressif 的 GitHub 仓库和工具下载地址，用于安装 ESP-IDF 与工具链。
 - Beken 官方 Gitee/GitHub 和文档站，用于取得并核验 Beken SDK 与芯片资料。
@@ -451,10 +485,10 @@ ThingConnect 平台和 Web 播放端支持 MJPEG、H.264、H.265；具体开发�
 
 ```bash
 # ESP32：Skill + Device Kit + ESP-IDF + 工具链
-npx --yes tirtc-device-builder@latest setup esp32 --install
+npx --yes xiaotai-device-builder@latest setup esp32 --install
 
 # BK7258/BK7259：安装 Skill
-npx --yes tirtc-device-builder@latest install beken
+npx --yes xiaotai-device-builder@latest install beken
 ```
 
 `npx` 会临时取得最新 CLI 并运行，不要求全局安装。`setup` 当前只支持
@@ -463,14 +497,14 @@ ESP32；Beken 使用 `install beken`，不会自动下载 SDK 或工具链。
 ### 也可以全局安装
 
 ```bash
-npm install --global tirtc-device-builder@latest
-tirtc-device-builder setup esp32 --install
-tirtc-device-builder install beken
+npm install --global xiaotai-device-builder@latest
+xiaotai-device-builder setup esp32 --install
+xiaotai-device-builder install beken
 ```
 
 安装命令是 `npm install`，不要写成 `npm --install`。
 
-只执行 `npm install --global tirtc-device-builder` 会安装 CLI，不会准备完整开发环境。随后还要运行 `setup esp32 --install`，由它安装 Agent Skill、下载 Device Kit，并在需要时安装 ESP-IDF。npm 包没有 `preinstall`、`install` 或 `postinstall` 生命周期脚本，因此不会在安装 CLI 时改动这些目录。
+只执行 `npm install --global xiaotai-device-builder` 会安装 CLI，不会准备完整开发环境。随后还要运行 `setup esp32 --install`，由它安装 Agent Skill、下载 Device Kit，并在需要时安装 ESP-IDF。npm 包没有 `preinstall`、`install` 或 `postinstall` 生命周期脚本，因此不会在安装 CLI 时改动这些目录。
 
 安装公开包不需要执行 `npm login`；这个命令只和维护者发布新版本有关。
 
@@ -479,13 +513,13 @@ tirtc-device-builder install beken
 如果 ESP-IDF 和 Device Kit 已经由团队统一准备，可以只复制 Agent Skill：
 
 ```bash
-npx --yes tirtc-device-builder@latest install esp32
-npx --yes tirtc-device-builder@latest install esp32 --client gemini
-npx --yes tirtc-device-builder@latest install beken
-npx --yes tirtc-device-builder@latest install bk7258 --client gemini
+npx --yes xiaotai-device-builder@latest install esp32
+npx --yes xiaotai-device-builder@latest install esp32 --client gemini
+npx --yes xiaotai-device-builder@latest install beken
+npx --yes xiaotai-device-builder@latest install bk7258 --client gemini
 ```
 
-`beken`、`bk`、`bk7258`、`bk7259` 和 `tirtc-beken-builder` 都会解析为同一
+`beken`、`bk`、`bk7258`、`bk7259` 和 `xiaotai-beken-builder` 都会解析为同一
 个 Beken Skill。`install` 不安装 SDK、工具链或 Device Kit。ESP32 的完整
 新用户环境仍建议使用 `setup esp32 --install`。
 
@@ -494,7 +528,7 @@ npx --yes tirtc-device-builder@latest install bk7258 --client gemini
 所选平台的完整 Skill 会复制到客户端的原生目录，不维护客户端专用的内容副本。先用下面的命令查看当前机器解析出的目录：
 
 ```bash
-npx --yes tirtc-device-builder@latest clients
+npx --yes xiaotai-device-builder@latest clients
 ```
 
 | `--client` | 客户端 | 默认 Skill 根目录 |
@@ -519,8 +553,8 @@ Cline 当前还需要在 `Settings → Features → Enable Skills` 中启用实�
 
 | 内容 | 默认位置 |
 |---|---|
-| ESP32 Agent Skill | 上表中所选目录下的 `tirtc-esp32-builder` |
-| Beken Agent Skill | 上表中所选目录下的 `tirtc-beken-builder` |
+| ESP32 Agent Skill | 上表中所选目录下的 `xiaotai-esp32-builder` |
+| Beken Agent Skill | 上表中所选目录下的 `xiaotai-beken-builder` |
 | 托管根目录 | `~/.tirtc-device-builder` |
 | Device Kit | `~/.tirtc-device-builder/kits/esp32s3/1.1.7` |
 | ESP-IDF | `~/.tirtc-device-builder/esp-idf-v5.5.4` |
@@ -543,7 +577,7 @@ printf '%s\n' "$TIRTC_THING_CONNECT_ROOT"
 把所有托管文件放到指定目录：
 
 ```bash
-npx --yes tirtc-device-builder@latest setup esp32 --install \
+npx --yes xiaotai-device-builder@latest setup esp32 --install \
   --root /absolute/path/tirtc-dev
 ```
 
@@ -552,21 +586,21 @@ npx --yes tirtc-device-builder@latest setup esp32 --install \
 复用已有 ESP-IDF 5.5.x：
 
 ```bash
-npx --yes tirtc-device-builder@latest setup esp32 --install \
+npx --yes xiaotai-device-builder@latest setup esp32 --install \
   --idf-dir /absolute/path/esp-idf
 ```
 
 复用已经解包的 Device Kit，或维护者本地的完整 ThingConnect 工作区：
 
 ```bash
-npx --yes tirtc-device-builder@latest setup esp32 --install \
+npx --yes xiaotai-device-builder@latest setup esp32 --install \
   --thing-connect-root /absolute/path/to/device-kit-or-thing-connect
 ```
 
 从本地 Device Kit 压缩包安装，适合内网或离线转交：
 
 ```bash
-npx --yes tirtc-device-builder@latest setup esp32 --install \
+npx --yes xiaotai-device-builder@latest setup esp32 --install \
   --kit-archive /absolute/path/tirtc-esp32s3-kit-1.1.7.tar.gz
 ```
 
@@ -578,10 +612,10 @@ npx --yes tirtc-device-builder@latest setup esp32 --install \
 
 ```bash
 # ESP32
-npx --yes tirtc-device-builder@latest setup esp32 --install --force-skill
+npx --yes xiaotai-device-builder@latest setup esp32 --install --force-skill
 
 # Beken
-npx --yes tirtc-device-builder@latest install beken --force
+npx --yes xiaotai-device-builder@latest install beken --force
 ```
 
 这两条命令都只替换对应 Skill。ESP32 已通过校验的 Device Kit 和 ESP-IDF 会继续复用；Beken 的 SDK 和工程不会被改动。自定义脚本或规则请提前备份。
@@ -591,7 +625,7 @@ npx --yes tirtc-device-builder@latest install beken --force
 ### 查看当前状态
 
 ```bash
-npx --yes tirtc-device-builder@latest setup esp32
+npx --yes xiaotai-device-builder@latest setup esp32
 ```
 
 `setup esp32` 的检查逻辑不会安装开发组件、修改 shell 配置、生成工程或烧录。第一次运行 `npx` 时，npm 可能会把 CLI 下载到自己的缓存。
@@ -601,11 +635,11 @@ npx --yes tirtc-device-builder@latest setup esp32
 查看 CLI 和当前平台：
 
 ```bash
-npx --yes tirtc-device-builder@latest --help
-npx --yes tirtc-device-builder@latest list
-npx --yes tirtc-device-builder@latest clients
-npx --yes tirtc-device-builder@latest setup esp32 --help
-npx --yes tirtc-device-builder@latest doctor beken --help
+npx --yes xiaotai-device-builder@latest --help
+npx --yes xiaotai-device-builder@latest list
+npx --yes xiaotai-device-builder@latest clients
+npx --yes xiaotai-device-builder@latest setup esp32 --help
+npx --yes xiaotai-device-builder@latest doctor beken --help
 ```
 
 ### 生成工程前运行 Doctor
@@ -613,7 +647,7 @@ npx --yes tirtc-device-builder@latest doctor beken --help
 Beken 使用已准备好的固定 SDK checkout：
 
 ```bash
-npx --yes tirtc-device-builder@latest doctor beken \
+npx --yes xiaotai-device-builder@latest doctor beken \
   --sdk-root /absolute/path/to/bk_avdk_smp
 ```
 
@@ -627,7 +661,7 @@ ESP32 使用托管环境：
 ```bash
 source ~/.tirtc-device-builder/env.sh
 
-npx --yes tirtc-device-builder@latest doctor esp32 \
+npx --yes xiaotai-device-builder@latest doctor esp32 \
   --expected-idf 5.5 \
   --target esp32s3 \
   --thing-connect-root "$TIRTC_THING_CONNECT_ROOT" \
@@ -649,7 +683,7 @@ npx --yes tirtc-device-builder@latest doctor esp32 \
 已经安装 Skill 时，也能直接调用同一份脚本：
 
 ```bash
-python3 ~/.codex/skills/tirtc-esp32-builder/scripts/doctor.py \
+python3 ~/.codex/skills/xiaotai-esp32-builder/scripts/doctor.py \
   --expected-idf 5.5 \
   --target esp32s3 \
   --thing-connect-root "$TIRTC_THING_CONNECT_ROOT" \
@@ -661,13 +695,13 @@ python3 ~/.codex/skills/tirtc-esp32-builder/scripts/doctor.py \
 下面的工具通常由 Codex 调用，开发者也可以手工复核：
 
 ```bash
-python3 ~/.codex/skills/tirtc-esp32-builder/scripts/hardware_ir.py init \
+python3 ~/.codex/skills/xiaotai-esp32-builder/scripts/hardware_ir.py init \
   /absolute/path/hardware-ir.json
 
-python3 ~/.codex/skills/tirtc-esp32-builder/scripts/hardware_ir.py validate \
+python3 ~/.codex/skills/xiaotai-esp32-builder/scripts/hardware_ir.py validate \
   /absolute/path/hardware-ir.json
 
-python3 ~/.codex/skills/tirtc-esp32-builder/scripts/hardware_ir.py assess \
+python3 ~/.codex/skills/xiaotai-esp32-builder/scripts/hardware_ir.py assess \
   --phase intake --strict \
   /absolute/path/hardware-ir.json
 ```
@@ -687,12 +721,12 @@ python3 ~/.codex/skills/tirtc-esp32-builder/scripts/hardware_ir.py assess \
 构建后运行 build 阶段；只有运行证据绑定到同一固件 SHA-256 时，hil 阶段才会给出 `HIL_VERIFIED`：
 
 ```bash
-python3 ~/.codex/skills/tirtc-esp32-builder/scripts/hardware_ir.py assess \
+python3 ~/.codex/skills/xiaotai-esp32-builder/scripts/hardware_ir.py assess \
   /absolute/path/hardware-ir.json \
   --phase build --project /absolute/path/generated-project \
   --artifact-sha256 <64-character-sha256> --strict
 
-python3 ~/.codex/skills/tirtc-esp32-builder/scripts/hardware_ir.py assess \
+python3 ~/.codex/skills/xiaotai-esp32-builder/scripts/hardware_ir.py assess \
   /absolute/path/hardware-ir.json \
   --phase hil \
   --artifact-sha256 <64-character-sha256> --strict
@@ -715,20 +749,20 @@ python3 "$TIRTC_THING_CONNECT_ROOT/device-sim/scripts/create_esp32_project.py" \
 工程生成后再做项目级检查：
 
 ```bash
-python3 ~/.codex/skills/tirtc-esp32-builder/scripts/doctor.py \
+python3 ~/.codex/skills/xiaotai-esp32-builder/scripts/doctor.py \
   --expected-idf 5.5 \
   --target esp32s3 \
   --project /absolute/path/my-esp32-device
 ```
 
-`TiRTC build contract` 为 `PASS` 后，先执行 `idf.py reconfigure` 锁定依赖。根据 [音频合同](skills/tirtc-esp32-builder/references/audio-contract.md) 和 [视频合同](skills/tirtc-esp32-builder/references/video-contract.md) 生成、核验并安装请求能力对应的项目内门禁，再编译：
+`TiRTC build contract` 为 `PASS` 后，先执行 `idf.py reconfigure` 锁定依赖。根据 [音频合同](skills/xiaotai-esp32-builder/references/audio-contract.md) 和 [视频合同](skills/xiaotai-esp32-builder/references/video-contract.md) 生成、核验并安装请求能力对应的项目内门禁，再编译：
 
 ```bash
 cd /absolute/path/my-esp32-device
 idf.py set-target esp32s3
 idf.py reconfigure
-python3 ~/.codex/skills/tirtc-esp32-builder/scripts/install_audio_gate.py .
-python3 ~/.codex/skills/tirtc-esp32-builder/scripts/install_video_gate.py .
+python3 ~/.codex/skills/xiaotai-esp32-builder/scripts/install_audio_gate.py .
+python3 ~/.codex/skills/xiaotai-esp32-builder/scripts/install_video_gate.py .
 idf.py build
 ```
 
@@ -736,12 +770,12 @@ idf.py build
 SHA-256 和完整 ELF SHA-256：
 
 ```bash
-python3 ~/.codex/skills/tirtc-esp32-builder/scripts/firmware_identity.py \
+python3 ~/.codex/skills/xiaotai-esp32-builder/scripts/firmware_identity.py \
   build/<app>.bin --elf build/<app>.elf --expect-version <expected-version>
 ```
 
 随后按
-[`firmware-delivery.md`](skills/tirtc-esp32-builder/references/firmware-delivery.md)
+[`firmware-delivery.md`](skills/xiaotai-esp32-builder/references/firmware-delivery.md)
 选择快速真机迭代或可移植证据包；该文档也规定从 `build/` 记录迁移到
 `artifacts/` 时如何保持 Hardware IR 和报告一致。编译成功但语义门禁缺失
 或失败时只能记录 `COMPILE_PASS / CAPABILITY_BLOCKED`。
@@ -769,7 +803,7 @@ ls -l /dev/ttyACM* /dev/ttyUSB*
 把实际端口交给 Doctor：
 
 ```bash
-python3 ~/.codex/skills/tirtc-esp32-builder/scripts/doctor.py \
+python3 ~/.codex/skills/xiaotai-esp32-builder/scripts/doctor.py \
   --expected-idf 5.5 \
   --target esp32s3 \
   --project /absolute/path/my-esp32-device \
@@ -779,7 +813,7 @@ python3 ~/.codex/skills/tirtc-esp32-builder/scripts/doctor.py \
 `serial port` 为 `PASS` 后，再单独向 Skill 授权：
 
 ```text
-$tirtc-esp32-builder
+$xiaotai-esp32-builder
 
 我确认目标芯片是 ESP32-S3，工程是 /absolute/path/my-esp32-device，
 串口是 /dev/ttyACM0。授权本轮烧录该设备并打开串口监视。
@@ -891,7 +925,7 @@ npm config get registry
 
 ```bash
 npm config set registry https://registry.npmjs.org/
-npm view tirtc-device-builder version
+npm view xiaotai-device-builder version
 ```
 
 ### `npm login` 提示无法打开浏览器
@@ -900,10 +934,10 @@ npm view tirtc-device-builder version
 
 ```bash
 # ESP32
-npx --yes tirtc-device-builder@latest setup esp32 --install
+npx --yes xiaotai-device-builder@latest setup esp32 --install
 
 # Beken
-npx --yes tirtc-device-builder@latest install beken
+npx --yes xiaotai-device-builder@latest install beken
 ```
 
 `npm login` 只供维护者发布包，与安装公开包无关。
@@ -913,13 +947,13 @@ npx --yes tirtc-device-builder@latest install beken
 ESP32 出现这个结果，表示只读检查发现托管环境尚未准备完整。按输出提示执行安装：
 
 ```bash
-npx --yes tirtc-device-builder@latest setup esp32 --install
+npx --yes xiaotai-device-builder@latest setup esp32 --install
 ```
 
 Beken 没有托管环境安装。先按 Doctor 输出补齐基础工具、SDK 或工程路径，再重新检查：
 
 ```bash
-npx --yes tirtc-device-builder@latest doctor beken \
+npx --yes xiaotai-device-builder@latest doctor beken \
   --sdk-root /absolute/path/to/bk_avdk_smp
 ```
 
@@ -947,7 +981,7 @@ source /absolute/path/esp-idf/export.sh
 不要用错误版本继续编译预编译 SDK。让安装器使用新的托管目录，或明确传入正确版本：
 
 ```bash
-npx --yes tirtc-device-builder@latest setup esp32 --install \
+npx --yes xiaotai-device-builder@latest setup esp32 --install \
   --idf-dir /absolute/path/esp-idf-v5.5.4
 ```
 
@@ -958,9 +992,9 @@ npx --yes tirtc-device-builder@latest setup esp32 --install \
 关闭当前 Agent 会话并重新打开。先查看客户端目录，再检查对应文件是否存在：
 
 ```bash
-npx --yes tirtc-device-builder@latest clients
-ls -l <skills-dir>/tirtc-esp32-builder/SKILL.md
-ls -l <skills-dir>/tirtc-beken-builder/SKILL.md
+npx --yes xiaotai-device-builder@latest clients
+ls -l <skills-dir>/xiaotai-esp32-builder/SKILL.md
+ls -l <skills-dir>/xiaotai-beken-builder/SKILL.md
 ```
 
 确认安装和启动的是同一个客户端，例如 Qwen Code 要使用 `--client qwen-code`。设置过 `CODEX_HOME`、`XDG_CONFIG_HOME` 或 `--skills-dir` 时，要检查对应目录。项目级目录由客户端自身规则决定，可以用 `--skills-dir` 显式指定。
@@ -971,11 +1005,11 @@ ls -l <skills-dir>/tirtc-beken-builder/SKILL.md
 
 ```bash
 # ESP32 托管安装
-npx --yes tirtc-device-builder@latest setup esp32 --install --force-skill
+npx --yes xiaotai-device-builder@latest setup esp32 --install --force-skill
 
 # ESP32 或 Beken 仅替换 Skill
-npx --yes tirtc-device-builder@latest install esp32 --force
-npx --yes tirtc-device-builder@latest install beken --force
+npx --yes xiaotai-device-builder@latest install esp32 --force
+npx --yes xiaotai-device-builder@latest install beken --force
 ```
 
 替换前先确认本地 Skill 没有需要保留的修改。
@@ -985,7 +1019,7 @@ npx --yes tirtc-device-builder@latest install beken --force
 这是两个不同阶段。`install beken` 只把 Skill 放进 Agent 客户端，不下载 Beken SDK，也不配置厂商工具链。请先准备官方 SDK checkout，再运行：
 
 ```bash
-npx --yes tirtc-device-builder@latest doctor beken \
+npx --yes xiaotai-device-builder@latest doctor beken \
   --sdk-root /absolute/path/to/bk_avdk_smp
 ```
 
@@ -996,7 +1030,7 @@ BK7258 应以官方 Gitee `release/v3.1.1.8`、commit `1cfd56af09a3cb6470f35f1e0
 确认能访问 npm 和 GitHub Release。受限网络中，可以在另一台机器下载公开 Release 附件，再传到开发机：
 
 ```bash
-npx --yes tirtc-device-builder@latest setup esp32 --install \
+npx --yes xiaotai-device-builder@latest setup esp32 --install \
   --kit-archive /absolute/path/tirtc-esp32s3-kit-1.1.7.tar.gz
 ```
 
@@ -1046,7 +1080,7 @@ WSL 默认不一定能看到 USB 设备。按 [Microsoft WSL USB 连接说明](h
 自动安装当前支持 Linux、WSL 和 macOS。原生 Windows 请使用 Espressif 官方安装器准备 ESP-IDF 5.5.x 和 ESP32-S3 工具链，再运行：
 
 ```powershell
-npx --yes tirtc-device-builder@latest setup esp32
+npx --yes xiaotai-device-builder@latest setup esp32
 ```
 
 也可以在 WSL 中完成整个流程，但烧录前要先把 USB 设备连接到 WSL。
@@ -1079,9 +1113,9 @@ Skill、Device Kit 和 ESP-IDF 会写到 npm 包目录之外，也可能占用�
 
 ### 能支持 ESP32 之外的芯片吗？
 
-可以。当前公开提供 `tirtc-beken-builder`，覆盖 BK7258/BK7259 的硬件诊断、
+可以。当前公开提供 `xiaotai-beken-builder`，覆盖 BK7258/BK7259 的硬件诊断、
 能力判定和小钛移植；安装命令是
-`npx --yes tirtc-device-builder@latest install beken`。Beken 当前只提供
+`npx --yes xiaotai-device-builder@latest install beken`。Beken 当前只提供
 Skill，没有 `setup beken` 托管环境或公开 BK Device Kit。ESP32-S3 提供
 托管一键生成，ESP32-P4 支持在证据完整的已有工程上移植。
 
@@ -1103,7 +1137,7 @@ npm pack --dry-run
 
 ```bash
 python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py \
-  skills/tirtc-esp32-builder
+  skills/xiaotai-esp32-builder
 
 python3 ~/.codex/skills/.system/plugin-creator/scripts/validate_plugin.py .
 ```
@@ -1141,8 +1175,8 @@ metadata 中的版本、标签、本仓库源码 commit 和期望 SHA-256 必须
 
 ```bash
 npm test
-git tag -a v0.9.7 -m "v0.9.7"
-git push origin v0.9.7
+git tag -a v0.12.0 -m "v0.12.0"
+git push origin v0.12.0
 ```
 
 不要重复发布已经存在的 npm 版本。版本变化同步更新 `package.json`、`.codex-plugin/plugin.json` 和发布说明。

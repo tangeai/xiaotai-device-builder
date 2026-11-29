@@ -24,7 +24,7 @@ import {
 } from "../bin/esp32-kit-metadata.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const CLI = join(ROOT, "bin", "tirtc-device-builder.js");
+const CLI = join(ROOT, "bin", "xiaotai-device-builder.js");
 const PACKAGE = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 const README = readFileSync(join(ROOT, "README.md"), "utf8");
 
@@ -77,7 +77,7 @@ function createDeviceKit(root, version, sdkVersion = "2.5.0") {
 }
 
 async function withTemporaryDirectory(callback) {
-  const directory = await mkdtemp(join(tmpdir(), "tirtc-device-builder-"));
+  const directory = await mkdtemp(join(tmpdir(), "xiaotai-device-builder-"));
   try {
     await callback(directory);
   } finally {
@@ -103,16 +103,16 @@ test("--version reports package version", () => {
 test("list exposes every platform skill", () => {
   const result = run(["list"]);
   assert.equal(result.status, 0);
-  assert.match(result.stdout, /esp32\s+tirtc-esp32-builder/);
-  assert.match(result.stdout, /beken\s+tirtc-beken-builder/);
-  assert.match(result.stdout, /docs\s+tirtc-project-docs/);
+  assert.match(result.stdout, /esp32\s+xiaotai-esp32-builder/);
+  assert.match(result.stdout, /beken\s+xiaotai-beken-builder/);
+  assert.match(result.stdout, /docs\s+xiaotai-project-docs/);
 });
 
 test("install copies the project documentation skill", async () => {
   await withTemporaryDirectory(async (directory) => {
     const skillsDir = join(directory, "skills");
     const result = run(["install", "docs", "--skills-dir", skillsDir]);
-    const target = join(skillsDir, "tirtc-project-docs");
+    const target = join(skillsDir, "xiaotai-project-docs");
 
     assert.equal(result.status, 0, result.stderr);
     assert.equal(existsSync(join(target, "SKILL.md")), true);
@@ -124,7 +124,7 @@ test("install copies the project documentation skill", async () => {
       readFileSync(join(target, "VERSION"), "utf8").trim(),
       PACKAGE.version,
     );
-    assert.match(result.stdout, /Installed tirtc-project-docs/);
+    assert.match(result.stdout, /Installed xiaotai-project-docs/);
   });
 });
 
@@ -140,7 +140,7 @@ test("install copies the Beken skill", async () => {
   await withTemporaryDirectory(async (directory) => {
     const skillsDir = join(directory, "skills");
     const result = run(["install", "bk7258", "--skills-dir", skillsDir]);
-    const target = join(skillsDir, "tirtc-beken-builder");
+    const target = join(skillsDir, "xiaotai-beken-builder");
 
     assert.equal(result.status, 0, result.stderr);
     assert.equal(existsSync(join(target, "SKILL.md")), true);
@@ -149,18 +149,18 @@ test("install copies the Beken skill", async () => {
       readFileSync(join(target, "VERSION"), "utf8").trim(),
       PACKAGE.version,
     );
-    assert.match(result.stdout, /Installed tirtc-beken-builder/);
+    assert.match(result.stdout, /Installed xiaotai-beken-builder/);
   });
 });
 
 test("README documents the Beken install and Doctor flow", () => {
   assert.match(
     README,
-    /npx --yes tirtc-device-builder@latest install beken/,
+    /npx --yes xiaotai-device-builder@latest install beken/,
   );
   assert.match(
     README,
-    /npx --yes tirtc-device-builder@latest doctor beken[\s\\]+--sdk-root/,
+    /npx --yes xiaotai-device-builder@latest doctor beken[\s\\]+--sdk-root/,
   );
   assert.match(README, /Beken 当前没有 `setup beken`/);
   assert.match(
@@ -212,7 +212,7 @@ test("install copies a complete skill to an explicit skills directory", async ()
   await withTemporaryDirectory(async (directory) => {
     const skillsDir = join(directory, "skills");
     const result = run(["install", "esp32", "--skills-dir", skillsDir]);
-    const target = join(skillsDir, "tirtc-esp32-builder");
+    const target = join(skillsDir, "xiaotai-esp32-builder");
 
     assert.equal(result.status, 0, result.stderr);
     assert.equal(existsSync(join(target, "SKILL.md")), true);
@@ -229,7 +229,7 @@ test("install copies a complete skill to an explicit skills directory", async ()
       existsSync(join(target, "assets", "developer-intake-prompt.md")),
       true,
     );
-    assert.match(result.stdout, /Installed tirtc-esp32-builder/);
+    assert.match(result.stdout, /Installed xiaotai-esp32-builder/);
   });
 });
 
@@ -238,7 +238,7 @@ test("install respects CODEX_HOME", async () => {
     const result = run(["install", "esp32"], { CODEX_HOME: directory });
     assert.equal(result.status, 0, result.stderr);
     assert.equal(
-      existsSync(join(directory, "skills", "tirtc-esp32-builder", "SKILL.md")),
+      existsSync(join(directory, "skills", "xiaotai-esp32-builder", "SKILL.md")),
       true,
     );
   });
@@ -258,7 +258,7 @@ test("install supports every Agent client through --client", async () => {
       ]);
       assert.equal(result.status, 0, result.stderr);
       assert.equal(
-        existsSync(join(skillsDir, "tirtc-esp32-builder", "SKILL.md")),
+        existsSync(join(skillsDir, "xiaotai-esp32-builder", "SKILL.md")),
         true,
       );
       assert.match(result.stdout, new RegExp(`for ${client.displayName}`));
@@ -278,7 +278,7 @@ test("install rejects an unsupported Agent client", () => {
 test("install preserves an existing skill unless --force is supplied", async () => {
   await withTemporaryDirectory(async (directory) => {
     const skillsDir = join(directory, "skills");
-    const target = join(skillsDir, "tirtc-esp32-builder");
+    const target = join(skillsDir, "xiaotai-esp32-builder");
 
     assert.equal(
       run(["install", "esp32", "--skills-dir", skillsDir]).status,
@@ -424,7 +424,7 @@ test("setup check is read-only and reports the automatic next action", async () 
     assert.match(
       result.stdout,
       new RegExp(
-        `npx tirtc-device-builder@${PACKAGE.version.replaceAll(".", "\\.")} setup esp32 --install`,
+        `npx xiaotai-device-builder@${PACKAGE.version.replaceAll(".", "\\.")} setup esp32 --install`,
       ),
     );
     assert.equal(existsSync(root), false);

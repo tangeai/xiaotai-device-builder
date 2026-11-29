@@ -1,15 +1,16 @@
 {
-  "name": "tirtc-device-builder",
-  "version": "0.11.6",
+  "name": "xiaotai-device-builder",
+  "version": "0.12.0",
   "description": "Codex workflows for building, validating, and documenting TiRTC device firmware across supported chip platforms.",
   "author": {
     "name": "TangeAI",
     "url": "https://github.com/tangeai"
   },
-  "homepage": "https://github.com/tangeai/tirtc-device-builder",
-  "repository": "https://github.com/tangeai/tirtc-device-builder",
+  "homepage": "https://github.com/tangeai/xiaotai-device-builder",
+  "repository": "https://github.com/tangeai/xiaotai-device-builder",
   "license": "MIT",
   "keywords": [
+    "xiaotai",
     "tirtc",
     "esp32",
     "esp-idf",
@@ -21,8 +22,8 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "TiRTC Device Builder",
-    "shortDescription": "Build and validate TiRTC device firmware.",
+    "displayName": "XiaoTai Device Builder",
+    "shortDescription": "Build and validate XiaoTai device firmware with TiRTC.",
     "longDescription": "Turn board models, schematics, BSPs, and peripheral examples into evidence-backed TiRTC device projects with environment checks, build, flash, and verification reports.",
     "developerName": "TangeAI",
     "category": "Productivity",

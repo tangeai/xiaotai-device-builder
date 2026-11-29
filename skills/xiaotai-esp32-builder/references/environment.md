@@ -5,8 +5,8 @@
 Prefer the packaged setup entrypoint for a new machine:
 
 ```bash
-npx tirtc-device-builder@latest setup esp32
-npx tirtc-device-builder@latest setup esp32 --install
+npx xiaotai-device-builder@latest setup esp32
+npx xiaotai-device-builder@latest setup esp32 --install
 ```
 
 The first command is read-only. The second command is explicit authorization to install missing user-space components at the printed destinations. Its default root is `~/.tirtc-device-builder`; it downloads and verifies the pinned ESP32 Device Kit, installs the Skill, clones or reuses ESP-IDF 5.5.4, runs Espressif's `install.sh esp32s3`, writes `config.json` and `env.sh`, and reruns the Doctor inside the activated environment.
@@ -46,7 +46,7 @@ For an explicitly selected legacy workspace, omit `--expected-kit`; otherwise re
 3. an ancestor of the project or current directory containing `device-sim/scripts/create_esp32_project.py`;
 4. an ancestor whose `kit-src/` or `thing-connect/` child contains that generator.
 
-The default managed root is `<setup-root>/kits/esp32s3/<kit-version>`. The `tirtc-device-builder/kit-src` directory is the ESP32 development source; the doctor also accepts an installed Device Kit root. Older `thing-connect/` layouts remain accepted as legacy inputs.
+The default managed root is `<setup-root>/kits/esp32s3/<kit-version>`. The `xiaotai-device-builder/kit-src` directory is the ESP32 development source; the doctor also accepts an installed Device Kit root. Older `thing-connect/` layouts remain accepted as legacy inputs.
 Resolve the SDK from the selected Kit manifest or generated project. Kit 1.1.7
 and this repository's source generator use the ESP32-S3 SDK 2.5.0.
 

@@ -1,4 +1,4 @@
-请使用 `$tirtc-beken-builder` 诊断并接入这块 BK 开发板。
+请使用 `$xiaotai-beken-builder` 诊断并接入这块 BK 开发板。
 
 - 厂商、完整型号、PCB 丝印/版本：
 - SoC（BK7258/BK7259/其他）：

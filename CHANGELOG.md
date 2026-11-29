@@ -2,6 +2,12 @@
 
 This project follows Semantic Versioning.
 
+## 0.12.0
+
+- Rename the Skill IDs to `xiaotai-esp32-builder`, `xiaotai-beken-builder`, and `xiaotai-project-docs`.
+- Rename the npm package and CLI to `xiaotai-device-builder`. See the bilingual migration instructions in the README.
+- Route work in the XiaoTai firmware repository through its board manifests and build dispatcher.
+
 ## 0.11.6
 
 - Add field-log triage gates for Beken HTTP business failures, generation-bound

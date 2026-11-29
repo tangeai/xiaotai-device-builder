@@ -125,9 +125,9 @@ try {
   const installedPackage = join(
     consumer,
     "node_modules",
-    "tirtc-device-builder",
+    "xiaotai-device-builder",
   );
-  const cli = join(installedPackage, "bin", "tirtc-device-builder.js");
+  const cli = join(installedPackage, "bin", "xiaotai-device-builder.js");
   const packageMetadata = JSON.parse(
     readFileSync(join(installedPackage, "package.json"), "utf8"),
   );
@@ -135,9 +135,9 @@ try {
   assert.equal(version.stdout.trim(), packageMetadata.version);
 
   const platforms = run(process.execPath, [cli, "list"]);
-  assert.match(platforms.stdout, /esp32\s+tirtc-esp32-builder/);
-  assert.match(platforms.stdout, /beken\s+tirtc-beken-builder/);
-  assert.match(platforms.stdout, /docs\s+tirtc-project-docs/);
+  assert.match(platforms.stdout, /esp32\s+xiaotai-esp32-builder/);
+  assert.match(platforms.stdout, /beken\s+xiaotai-beken-builder/);
+  assert.match(platforms.stdout, /docs\s+xiaotai-project-docs/);
 
   const clients = run(process.execPath, [cli, "clients"]);
   for (const client of [
@@ -167,12 +167,12 @@ try {
     skillsDir,
   ]);
   assert.equal(
-    existsSync(join(skillsDir, "tirtc-esp32-builder", "SKILL.md")),
+    existsSync(join(skillsDir, "xiaotai-esp32-builder", "SKILL.md")),
     true,
   );
   assert.equal(
     readFileSync(
-      join(skillsDir, "tirtc-esp32-builder", "VERSION"),
+      join(skillsDir, "xiaotai-esp32-builder", "VERSION"),
       "utf8",
     ).trim(),
     packageMetadata.version,
@@ -187,14 +187,14 @@ try {
     bekenSkillsDir,
   ]);
   assert.equal(
-    existsSync(join(bekenSkillsDir, "tirtc-beken-builder", "SKILL.md")),
+    existsSync(join(bekenSkillsDir, "xiaotai-beken-builder", "SKILL.md")),
     true,
   );
   assert.equal(
     existsSync(
       join(
         bekenSkillsDir,
-        "tirtc-beken-builder",
+        "xiaotai-beken-builder",
         "scripts",
         "bk_probe_report.py",
       ),
@@ -211,14 +211,14 @@ try {
     docsSkillsDir,
   ]);
   assert.equal(
-    existsSync(join(docsSkillsDir, "tirtc-project-docs", "SKILL.md")),
+    existsSync(join(docsSkillsDir, "xiaotai-project-docs", "SKILL.md")),
     true,
   );
   assert.equal(
     existsSync(
       join(
         docsSkillsDir,
-        "tirtc-project-docs",
+        "xiaotai-project-docs",
         "references",
         "bilingual.md",
       ),
@@ -237,7 +237,7 @@ try {
     qwenSkillsDir,
   ]);
   assert.equal(
-    existsSync(join(qwenSkillsDir, "tirtc-esp32-builder", "SKILL.md")),
+    existsSync(join(qwenSkillsDir, "xiaotai-esp32-builder", "SKILL.md")),
     true,
   );
 

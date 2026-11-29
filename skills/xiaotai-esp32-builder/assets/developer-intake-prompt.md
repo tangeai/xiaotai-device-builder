@@ -5,7 +5,7 @@
 ## 精简模板
 
 ```text
-请使用 tirtc-esp32-builder Skill。
+请使用 xiaotai-esp32-builder Skill。
 
 请为下面这块开发板完成 ThingConnect TiRTC ESP32 接入。
 

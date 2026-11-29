@@ -29,8 +29,8 @@ const PLATFORMS = new Map([
   [
     "esp32",
     {
-      aliases: new Set(["esp32", "esp32s3", "tirtc-esp32-builder"]),
-      skill: "tirtc-esp32-builder",
+      aliases: new Set(["esp32", "esp32s3", "xiaotai-esp32-builder"]),
+      skill: "xiaotai-esp32-builder",
       summary: "ESP32-S3 / ESP-IDF 5.5.x",
     },
   ],
@@ -42,33 +42,33 @@ const PLATFORMS = new Map([
         "bk",
         "bk7258",
         "bk7259",
-        "tirtc-beken-builder",
+        "xiaotai-beken-builder",
       ]),
-      skill: "tirtc-beken-builder",
+      skill: "xiaotai-beken-builder",
       summary: "BK7258 / BK7259 / Beken Armino",
     },
   ],
   [
     "docs",
     {
-      aliases: new Set(["docs", "documentation", "tirtc-project-docs"]),
-      skill: "tirtc-project-docs",
+      aliases: new Set(["docs", "documentation", "xiaotai-project-docs"]),
+      skill: "xiaotai-project-docs",
       summary: "TiRTC / XiaoTai project documentation",
     },
   ],
 ]);
 
 function printHelp() {
-  console.log(`TiRTC Device Builder ${PACKAGE.version}
+  console.log(`XiaoTai Device Builder ${PACKAGE.version}
 
 Usage:
-  tirtc-device-builder list
-  tirtc-device-builder clients
-  tirtc-device-builder install <target> [--client <name>] [--skills-dir <path>] [--force]
-  tirtc-device-builder setup <platform> [setup options]
-  tirtc-device-builder doctor <platform> [doctor options]
-  tirtc-device-builder boards <platform> <list|validate|match|init-identity|candidate> [options]
-  tirtc-device-builder --version
+  xiaotai-device-builder list
+  xiaotai-device-builder clients
+  xiaotai-device-builder install <target> [--client <name>] [--skills-dir <path>] [--force]
+  xiaotai-device-builder setup <platform> [setup options]
+  xiaotai-device-builder doctor <platform> [doctor options]
+  xiaotai-device-builder boards <platform> <list|validate|match|init-identity|candidate> [options]
+  xiaotai-device-builder --version
 
 Install targets:
   esp32       ESP32-S3 / ESP-IDF 5.5.x
@@ -76,15 +76,15 @@ Install targets:
   docs        TiRTC / XiaoTai project documentation
 
 Examples:
-  npx tirtc-device-builder install esp32
-  npx tirtc-device-builder install beken
-  npx tirtc-device-builder install docs
-  npx tirtc-device-builder install esp32 --client qwen-code
-  npx tirtc-device-builder setup esp32
-  npx tirtc-device-builder setup esp32 --install --client gemini
-  npx tirtc-device-builder install esp32 --skills-dir /absolute/path/skills
-  npx tirtc-device-builder doctor esp32 --project /absolute/path/project
-  npx tirtc-device-builder boards esp32 match --identity ./board-identity.json
+  npx xiaotai-device-builder install esp32
+  npx xiaotai-device-builder install beken
+  npx xiaotai-device-builder install docs
+  npx xiaotai-device-builder install esp32 --client qwen-code
+  npx xiaotai-device-builder setup esp32
+  npx xiaotai-device-builder setup esp32 --install --client gemini
+  npx xiaotai-device-builder install esp32 --skills-dir /absolute/path/skills
+  npx xiaotai-device-builder doctor esp32 --project /absolute/path/project
+  npx xiaotai-device-builder boards esp32 match --identity ./board-identity.json
 
 Install defaults to the selected client's user Skill directory; Codex is the
 default client. Run "clients" to list supported names and resolved directories.

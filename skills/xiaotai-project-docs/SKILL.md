@@ -1,15 +1,19 @@
 ---
-name: tirtc-project-docs
+name: xiaotai-project-docs
 description: Design, audit, and maintain bilingual documentation systems for TiRTC or XiaoTai multi-board firmware repositories. Use for quick-start READMEs, architecture and contribution guides, board catalogs, build/flash instructions, media parameters, navigation/link checks, or Chinese-to-English synchronization; exclude code-only work and historical status logs.
 ---
 
-# TiRTC Project Documentation
+# XiaoTai Project Documentation
 
 Build a documentation system that lets a first-time user run the product, lets
 a developer extend it, and gives an agent reliable pointers into repository
 truth. Documentation describes the current product and supported workflows;
 dated investigations and migration diaries belong in an ignored local history
 area when the repository defines one.
+
+For `tangeai/xiaotai`, match the board ID and variant in `boards/` to its guide
+in `docs/boards/`. Use that guide for supported call modes, flash images and
+toolchain requirements. Pair Chinese pages with their existing English counterparts.
 
 ## Establish the contract
 

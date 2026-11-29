@@ -1,14 +1,23 @@
 ---
-name: tirtc-esp32-builder
-description: Identify, generate, port, build, flash, validate, and capture reusable knowledge for TiRTC ESP32-S3 or ESP32-P4 boards from a model, schematic, BSP, pin map, peripheral examples, or an existing ESP-IDF project. Use for H5 live view/talkback, AI intercom, device-to-device calls, WeChat VoIP, board detection, memory/AEC bring-up, or reusable board registration; exclude server-only work and unrelated embedded projects.
+name: xiaotai-esp32-builder
+description: Identify, generate, port, build, flash, validate, and capture reusable knowledge for XiaoTai/TiRTC ESP32-S3 or ESP32-P4 boards from a model, schematic, BSP, pin map, peripheral examples, or an existing ESP-IDF project. Use for H5 live view/talkback, AI intercom, device-to-device calls, WeChat VoIP, board detection, memory/AEC bring-up, or reusable board registration; exclude server-only work and unrelated embedded projects.
 ---
 
-# TiRTC ESP32 Builder
+# XiaoTai ESP32 Builder
 
 Turn board evidence into a verified ESP-IDF product port. Hardware IR is the
 handoff from probabilistic document extraction to deterministic generation and
 gates. The curated board registry preserves reusable results without treating a
 past build as proof for a new artifact.
+
+## Working in the XiaoTai firmware repository
+
+For a task targeting `tangeai/xiaotai`, read the checkout's `AGENTS.md` and
+`ARCHITECTURE.md`. Run `python3 tools/build.py --list-boards`, match the board
+ID and variant to its manifest under `boards/`, then follow that board's guide
+for the SDK and toolchain. From the repository root, validate with
+`python3 tools/build.py --validate` and build with
+`python3 tools/build.py --board <board-id>`. Use that checkout's ESP-IDF activation script and version pin. The managed Kit setup below applies to standalone ports.
 
 ## 1. Establish the platform and inputs
 
