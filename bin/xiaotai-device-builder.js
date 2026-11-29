@@ -287,6 +287,9 @@ function main(args) {
     if (platform.name === "docs") {
       return fail("doctor is not available for target: docs");
     }
+    if (identifier === "bk7258" || identifier === "bk7259") {
+      return runDoctor(platform, [...rest, "--target", identifier]);
+    }
     return runDoctor(platform, rest);
   }
   if (command === "boards") {

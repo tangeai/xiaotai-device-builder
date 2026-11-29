@@ -2,6 +2,11 @@
 
 This project follows Semantic Versioning.
 
+## 0.12.1
+
+- Pin the BK7258 SDK to `release/v3.1.1.10` and check the commit in Doctor.
+- Document the ESP32-P4 source build and use the renamed repository for new Kit archives.
+
 ## 0.12.0
 
 - Rename the Skill IDs to `xiaotai-esp32-builder`, `xiaotai-beken-builder`, and `xiaotai-project-docs`.

@@ -53,10 +53,9 @@ or Linux C simulator for the behavior under investigation.
    Clone or download it only when the user authorizes that external write.
    Read the exact business documents routed by `workflow.md`.
 4. Run Doctor for the exact target and SDK package. Managed generation currently
-   automates ESP32-S3. For standalone ESP32-P4 generation, first check the release status of `tirtc-esp32p4-kit`
-   (the XiaoTai P4 reference firmware with hosted C6 Wi-Fi and LVGL UI). Once its archive and checksum are available, copy it
-   with `create_esp32_project.py --target esp32p4`, build with the RISC-V
-   toolchain on ESP-IDF 5.5.4, and never link the S3 archive into a P4 image.
+   automates ESP32-S3. For standalone ESP32-P4 generation, run the generator from this
+   repository's `kit-src/` with `--target esp32p4`. Use the P4 SDK and RISC-V
+   toolchain on ESP-IDF 5.5.4 for this reference project.
 
 ## 2. Identify the board and query knowledge
 

@@ -4,6 +4,7 @@ import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 MODULE_PATH = Path(__file__).with_name("doctor.py")
@@ -16,6 +17,18 @@ SPEC.loader.exec_module(doctor)
 class DoctorTests(unittest.TestCase):
     def test_missing_root_needs_setup(self) -> None:
         self.assertEqual("NEEDS_SETUP", doctor.inspect(None)["overall"])
+
+    def test_bk7258_requires_the_pinned_revision(self) -> None:
+        with tempfile.TemporaryDirectory() as directory, patch.object(doctor.subprocess, "run") as run:
+            for revision, target, expected in (
+                (doctor.BK7258_REVISION, "bk7258", "PASS"),
+                ("a" * 40, "bk7258", "FAIL"),
+                ("b" * 40, "bk7259", "PASS"),
+            ):
+                run.return_value.stdout = revision
+                result = doctor.inspect(Path(directory), target)
+                check = next(c for c in result["checks"] if c["name"] == "sdk-revision")
+                self.assertEqual(check["status"], expected)
 
     def test_sdk_shape_is_checked(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

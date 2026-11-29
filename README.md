@@ -45,17 +45,17 @@ Install each Skill you use with the new package, for example `npx --yes xiaotai-
 | `xiaotai-project-docs` | TiRTC / 小钛多开发板项目 | 快速体验、架构、贡献、板卡、构建烧录和音视频参数文档；中文版确认后同步英文版 |
 
 BK7258 多媒体项目固定从 Beken 官方 Gitee `bk_avdk_smp` 的
-`release/v3.1.1.8` tag、commit
-`1cfd56af09a3cb6470f35f1e0c604035ed1b6ee7` 开始。本机或厂商交付的
+`release/v3.1.1.10` tag、commit
+`398cab28b938e69ba2071a597daf00845dd080b6` 开始。本机或厂商交付的
 同名改版目录只能作为参考，不能冒充该公开基准。BK7259 使用前应按官方
 支持矩阵选择对应 release，不把 BK7258 的 BSP、分区或二进制直接套用。
 
-H5/AI 的 ESP32-S3 托管模板、协议文档和 TiRTC SDK 已打包在独立的 ESP32 Device Kit 中，安装时会自动下载并校验。ESP32 示例源码由本仓库的 `kit-src/` 维护；设备互呼或微信 VoIP 的移植可参考其中的独立示例。ESP32-P4 使用独立发布的 `tirtc-esp32p4-kit`（小钛 P4 参考固件：hosted C6 Wi-Fi + LVGL UI + 摄像头 + P4 SDK 2.5.0），通过生成器 `--target esp32p4` 复制生成，不能复用 S3 预编译库。
+H5/AI 的 ESP32-S3 托管模板、协议文档和 TiRTC SDK 已打包在独立的 ESP32 Device Kit 中，安装时会自动下载并校验。ESP32 示例源码由本仓库的 `kit-src/` 维护；设备互呼或微信 VoIP 的移植可参考其中的独立示例。维护小钛 ESP32-P4 固件时，从小钛仓库按板卡清单构建。独立工程可从本仓库的 `kit-src/` 运行生成器，使用 `--target esp32p4` 和 P4 专用 SDK。
 
 - npm 包：[xiaotai-device-builder](https://www.npmjs.com/package/xiaotai-device-builder)
 - GitHub 仓库：[tangeai/xiaotai-device-builder](https://github.com/tangeai/xiaotai-device-builder)
 - ESP32 Device Kit：[kit-esp32s3-v1.1.7](https://github.com/tangeai/xiaotai-device-builder/releases/tag/kit-esp32s3-v1.1.7)
-- ESP32-P4 Device Kit：`tirtc-esp32p4-kit`（首次发布前以 `kit-esp32p4-v*` tag 发布的 GitHub Release 为准）
+- ESP32-P4 独立工程：[参考固件源码](kit-src/device-sim/device-sim-p4/README.md)。发布元数据固定归档地址和 SHA-256 后，即可按该版本下载 Kit。
 
 文档导航：
 
@@ -140,8 +140,8 @@ npx --yes xiaotai-device-builder@latest doctor beken \
   --sdk-root /absolute/path/to/bk_avdk_smp
 ```
 
-其中 BK7258 的公开基准应是 `release/v3.1.1.8`、commit
-`1cfd56af09a3cb6470f35f1e0c604035ed1b6ee7`。
+其中 BK7258 的公开基准应是 `release/v3.1.1.10`、commit
+`398cab28b938e69ba2071a597daf00845dd080b6`。
 
 #### 项目文档
 
@@ -433,7 +433,7 @@ board-materials/
 | 项目 | 当前要求 |
 |---|---|
 | 芯片 | BK7258 / BK7259，具体型号必须由板卡资料或运行时证据确认 |
-| BK7258 SDK | Beken 官方 Gitee `bk_avdk_smp` `release/v3.1.1.8`，commit `1cfd56af09a3cb6470f35f1e0c604035ed1b6ee7` |
+| BK7258 SDK | Beken 官方 Gitee `bk_avdk_smp` `release/v3.1.1.10`，commit `398cab28b938e69ba2071a597daf00845dd080b6` |
 | BK7259 SDK | 按官方支持矩阵选择匹配的正式 release；不复用 BK7258 的 BSP、分区或二进制 |
 | 安装范围 | npm 命令安装 Skill；SDK、工具链和板级工程由目标项目准备 |
 | 诊断产物 | `probe-report.json`，包含来源、探测方式、原始值、置信度和能力判定 |
@@ -651,9 +651,8 @@ npx --yes xiaotai-device-builder@latest doctor beken \
   --sdk-root /absolute/path/to/bk_avdk_smp
 ```
 
-输出中的基础工具、SDK 必需路径和 `sdk-revision` 均应为 `PASS`。BK7258
-应另外核对 revision 为
-`1cfd56af09a3cb6470f35f1e0c604035ed1b6ee7`。Doctor 是只读检查，不会下载
+输出中的基础工具、SDK 必需路径和 `sdk-revision` 均应为 `PASS`。Doctor 默认按 BK7258 校验 revision 为
+`398cab28b938e69ba2071a597daf00845dd080b6`。BK7259 使用 `doctor bk7259`。Doctor 是只读检查，不会下载
 SDK、修改工程或烧录设备。
 
 ESP32 使用托管环境：
@@ -1023,7 +1022,7 @@ npx --yes xiaotai-device-builder@latest doctor beken \
   --sdk-root /absolute/path/to/bk_avdk_smp
 ```
 
-BK7258 应以官方 Gitee `release/v3.1.1.8`、commit `1cfd56af09a3cb6470f35f1e0c604035ed1b6ee7` 为公开基线。如果当前工程来自厂商交付包，应保留差异，但要把它标成改版工程，不能当作官方基准。
+BK7258 应以官方 Gitee `release/v3.1.1.10`、commit `398cab28b938e69ba2071a597daf00845dd080b6` 为公开基线。如果当前工程来自厂商交付包，应保留差异，但要把它标成改版工程，不能当作官方基准。
 
 ### Device Kit 下载失败
 
@@ -1144,30 +1143,19 @@ python3 ~/.codex/skills/.system/plugin-creator/scripts/validate_plugin.py .
 
 ### 打包 ESP32 Device Kit
 
-```bash
-npm run pack:esp32-kit -- \
-  --kit-version 1.1.7
-```
-
-输出位于 `dist/`：
-
-```text
-tirtc-esp32s3-kit-1.1.7.tar.gz
-tirtc-esp32s3-kit-1.1.7.tar.gz.sha256
-```
-
-校验后推送独立的 `kit-esp32s3-v<version>` 标签。`publish-kit.yml` 会从 metadata 固定的本仓库源码 commit 重建压缩包、核对 SHA-256，并使用 GitHub Actions token 创建 Release：
+复现已发布的 S3 Kit `1.1.7` 时，在独立目录使用发布标签对应的源码和打包器：
 
 ```bash
+git worktree add --detach ../kit-repro-1.1.7 kit-esp32s3-v1.1.7
+cd ../kit-repro-1.1.7
+npm run pack:esp32-kit -- --kit-version 1.1.7 --source-commit 50be0b4b6ad83ca376e010ebb7256db4fb6debcd
 cd dist
-sha256sum -c tirtc-esp32s3-kit-1.1.7.tar.gz.sha256
-cd ..
-
-git tag -a kit-esp32s3-v1.1.7 -m "TiRTC ESP32-S3 Device Kit 1.1.7"
-git push origin kit-esp32s3-v1.1.7
+echo '61be93e5b3648c067a581195d2146ac57f748c2f356e9b681a0926f301cf6a8b  tirtc-esp32s3-kit-1.1.7.tar.gz' | sha256sum -c
 ```
 
-metadata 中的版本、标签、本仓库源码 commit 和期望 SHA-256 必须与本地可复现打包结果一致；工作流不会从浮动的 `main` 取发布内容。
+发布新 Kit 时，从当前仓库运行 `npm run pack:esp32-kit -- --kit-version <新版本>`。
+产物的 `source_repository` 使用新仓库地址。核对 metadata 中的源码提交、版本和 SHA-256 后，
+推送对应的 `kit-esp32s3-v<新版本>` 标签；发布工作流会复现并校验归档。
 
 ### 发布 npm
 
@@ -1175,8 +1163,8 @@ metadata 中的版本、标签、本仓库源码 commit 和期望 SHA-256 必须
 
 ```bash
 npm test
-git tag -a v0.12.0 -m "v0.12.0"
-git push origin v0.12.0
+git tag -a v0.12.1 -m "v0.12.1"
+git push origin v0.12.1
 ```
 
 不要重复发布已经存在的 npm 版本。版本变化同步更新 `package.json`、`.codex-plugin/plugin.json` 和发布说明。

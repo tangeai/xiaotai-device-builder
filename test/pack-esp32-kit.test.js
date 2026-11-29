@@ -239,7 +239,7 @@ test("pack:esp32-kit creates a versioned, checksummed minimal Kit", () => {
     assert.equal(manifest.kit_version, "1.0.0");
     assert.equal(manifest.tirtc_sdk_version, "2.5.0");
     assert.equal(manifest.source_commit, COMMIT);
-    assert.equal(manifest.source_repository, "https://github.com/tangeai/tirtc-device-builder");
+    assert.equal(manifest.source_repository, "https://github.com/tangeai/xiaotai-device-builder");
     assert.equal(
       existsSync(
         join(kit, "device-sim/templates/esp32-h5-ai/platform-media-contract.json"),

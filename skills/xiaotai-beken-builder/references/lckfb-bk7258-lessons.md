@@ -7,7 +7,8 @@ numbers only when the target matches the identity below.
 
 ## Identity gate
 
-The reproducible public SDK baseline is:
+Current builds use `release/v3.1.1.10` at `398cab28b938e69ba2071a597daf00845dd080b6`.
+The following identity describes the historical artifact used for these lessons:
 
 - default LCKFB BK7258 board;
 - official Beken Gitee repository `bekencorp/bk_avdk_smp`, tag

@@ -58,13 +58,12 @@ ESP32 implementation and a pinned `tirtc-server-example` commit for server
 protocols and non-ESP32 simulators. Cloning is an external write and requires
 user authorization. Do not track a moving default branch as build evidence.
 
-ESP32-P4 uses a separate `espressif_esp32p4` SDK archive and RISC-V toolchain.
-The managed setup does not install that archive; P4 projects come from the
-published `tirtc-esp32p4-kit` (the XiaoTai P4 reference firmware, released
-alongside the S3 Kit). The P4 flow is:
+For a board in the XiaoTai firmware repository, select its P4 manifest and use
+the build dispatcher described in the Skill. For a standalone P4 project,
+use the P4 source and RISC-V toolchain:
 
-1. Download the `tirtc-esp32p4-kit` GitHub release, verify its SHA-256, and
-   extract it (or point `--thing-connect-root` at this repository's `kit-src`).
+1. From this builder repository, change into `kit-src/`. A downloadable Kit
+   can also be used once its release metadata supplies a URL and SHA-256.
 2. `python3 device-sim/scripts/create_esp32_project.py <out> <name> --target esp32p4`
    (copies the full reference firmware and materializes the shared transport
    components and the P4 SDK under `third_party/tirtc`).

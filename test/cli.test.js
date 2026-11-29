@@ -165,7 +165,7 @@ test("README documents the Beken install and Doctor flow", () => {
   assert.match(README, /Beken 当前没有 `setup beken`/);
   assert.match(
     README,
-    /1cfd56af09a3cb6470f35f1e0c604035ed1b6ee7/,
+    /398cab28b938e69ba2071a597daf00845dd080b6/,
   );
 });
 

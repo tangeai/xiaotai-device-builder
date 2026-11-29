@@ -21,8 +21,7 @@ import { fileURLToPath } from "node:url";
 import { normalizeUstarArchive } from "./lib/normalize-ustar.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SOURCE_REPOSITORY =
-  "https://github.com/tangeai/tirtc-device-builder";
+const SOURCE_REPOSITORY = "https://github.com/tangeai/xiaotai-device-builder";
 const DEFAULT_SOURCE = join(ROOT, "kit-src");
 const VERSION_PATTERN = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$/;
 const COMMIT_PATTERN = /^[0-9a-f]{40}$/i;

@@ -61,15 +61,16 @@ or Linux C simulator for the behavior under investigation.
    and this Skill. Start discovery from <https://docs.bekencorp.com/>,
    <https://github.com/bekencorp/> and the official Gitee mirror. For the
    reproducible BK7258 Kit baseline, use official Gitee tag
-   `release/v3.1.1.8` at commit
-   `1cfd56af09a3cb6470f35f1e0c604035ed1b6ee7`. A locally delivered
-   `3.1.1.8-20260605` tree is modified reference material, not that baseline.
+   `release/v3.1.1.10` at commit
+   `398cab28b938e69ba2071a597daf00845dd080b6`. Record any board-specific patches separately.
 
 Run the read-only environment check when a checkout is available:
 
 ```bash
 python3 <skill-dir>/scripts/doctor.py --sdk-root <bk_avdk_smp>
 ```
+
+For BK7259, pass `--target bk7259` to the script or use the CLI target `doctor bk7259`.
 
 ## 2. Build the diagnostic firmware
 

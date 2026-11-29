@@ -13,6 +13,8 @@ from pathlib import Path
 from typing import Any
 
 
+BK7258_REVISION = "398cab28b938e69ba2071a597daf00845dd080b6"
+
 REQUIRED_SDK_PATHS = (
     "Makefile",
     "ap/include/driver/flash.h",
@@ -23,7 +25,7 @@ REQUIRED_SDK_PATHS = (
 )
 
 
-def inspect(root: Path | None) -> dict[str, Any]:
+def inspect(root: Path | None, target: str = "bk7258") -> dict[str, Any]:
     checks: list[dict[str, Any]] = []
     for tool in ("git", "make", "cmake", "ninja", "python3"):
         location = shutil.which(tool)
@@ -61,7 +63,13 @@ def inspect(root: Path | None) -> dict[str, Any]:
         except (OSError, subprocess.CalledProcessError):
             checks.append({"name": "sdk-revision", "status": "MISS", "detail": "not a readable git checkout"})
         else:
-            checks.append({"name": "sdk-revision", "status": "PASS", "detail": revision})
+            if target == "bk7258" and revision != BK7258_REVISION:
+                checks.append({
+                    "name": "sdk-revision", "status": "FAIL",
+                    "detail": f"{revision}; expected release/v3.1.1.10 ({BK7258_REVISION})",
+                })
+            else:
+                checks.append({"name": "sdk-revision", "status": "PASS", "detail": revision})
 
     overall = "PASS" if all(item["status"] == "PASS" for item in checks) else "NEEDS_SETUP"
     return {"overall": overall, "sdk_revision": revision, "checks": checks}
@@ -70,10 +78,11 @@ def inspect(root: Path | None) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sdk-root", help="path to a pinned bk_avdk_smp checkout")
+    parser.add_argument("--target", choices=("bk7258", "bk7259"), default="bk7258")
     parser.add_argument("--json", action="store_true", help="emit JSON")
     args = parser.parse_args(argv)
     configured = args.sdk_root or os.environ.get("BK_AVDK_SMP_ROOT")
-    result = inspect(Path(configured).expanduser() if configured else None)
+    result = inspect(Path(configured).expanduser() if configured else None, args.target)
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
