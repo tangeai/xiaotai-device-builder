@@ -4,6 +4,12 @@ Open an Issue before adding a new chip platform so the Skill name, SDK source, r
 
 Keep platform workflows in separate directories under `skills/`. A platform Skill owns its toolchain and board adapter rules; ThingConnect H5, AI, identity, session, and TiRTC protocol behavior remains in the upstream repository.
 
+## Pull requests
+
+Create a short-lived branch from the latest `main` and open a pull request against `main`. Use the PR template to record the affected platforms, commands and test results. Link the related issue when available.
+
+Before merging, update the PR branch with the latest `main`, resolve review conversations, and check that `validate (3.10)`, `validate (3.12)`, and `npm-package` pass. GitHub squash-merges PRs and deletes their branches after merge.
+
 Before submitting changes, run:
 
 ```bash
@@ -13,6 +19,10 @@ npm pack --dry-run
 ```
 
 Do not commit precompiled SDK archives, firmware binaries, credentials, private board packages, copyrighted vendor documentation without redistribution permission, or user media.
+
+## Release tags
+
+After the release changes land on `main`, tag the release commit with `v<version>` for npm or `kit-esp32s3-v<version>` / `kit-esp32p4-v<version>` for Device Kit. Pushing the tag starts the matching GitHub Actions workflow. Published tags are protected from updates and deletion. Use a new version and tag for corrections.
 
 ## npm 迁移发布 / npm cutover
 
