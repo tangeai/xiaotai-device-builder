@@ -1,6 +1,6 @@
 # XiaoTai Device Builder
 
-XiaoTai Device Builder 用于把 ESP32-S3/ESP32-P4 和 BK7258/BK7259 开发板接入 TiRTC。输入可以只有开发板型号，也可以包含原理图、BSP、引脚表和外设示例。安装后的 Agent Skill 会先检查环境、整理有依据的硬件事实，再生成或移植独立工程并完成板级适配和编译。烧录和实机验证只有在开发者明确给出目标串口并授权后才会执行。
+XiaoTai Device Builder 用于把 ESP32-S3/ESP32-P4、BK7258/BK7259 和利尔达 EC718PM/EC718HM 开发板接入 TiRTC。输入可以只有开发板型号，也可以包含原理图、BSP、引脚表和外设示例。安装后的 Agent Skill 会先检查环境、整理有依据的硬件事实，再生成或移植独立工程并完成板级适配和编译。烧录和实机验证只有在开发者明确给出目标串口并授权后才会执行。
 
 ## npm 包迁移 / npm package migration
 
@@ -36,12 +36,13 @@ Install each Skill you use with the new package, for example `npx --yes xiaotai-
 
 ## 支持的 Skill
 
-当前仓库提供两个平台 Skill 和一个项目文档 Skill：
+当前仓库提供三个平台 Skill 和一个项目文档 Skill：
 
 | Skill | 平台 | 主要用途 |
 |---|---|---|
 | `xiaotai-esp32-builder` | ESP32-S3 / ESP32-P4、ESP-IDF 5.5.x | 板型识别、Hardware IR、工程生成/移植、H5/AI/设备互呼/微信 VoIP、AEC 门禁、编译烧录和分层验收 |
 | `xiaotai-beken-builder` | BK7258 / BK7259、Beken Armino | 运行时硬件探测、显示/触摸/音频/内存能力判定、小钛业务移植与实机验收 |
+| [`lierda-tirtc-product`](skills/lierda-tirtc-product/SKILL.md) | 利尔达 EC718PM Lite / PM Pro、EC718HM Pro | 按原理图接入 TiRTC、核对底包与分区、应用区烧录与读回、串口和音视频故障定位 |
 | `xiaotai-project-docs` | TiRTC / 小钛多开发板项目 | 快速体验、架构、贡献、板卡、构建烧录和音视频参数文档；中文版确认后同步英文版 |
 
 BK7258 多媒体项目固定从 Beken 官方 Gitee `bk_avdk_smp` 的
@@ -142,6 +143,16 @@ npx --yes xiaotai-device-builder@latest doctor beken \
 
 其中 BK7258 的公开基准应是 `release/v3.1.1.10`、commit
 `398cab28b938e69ba2071a597daf00845dd080b6`。
+
+#### 利尔达
+
+在本仓库运行以下命令安装 Skill；安装后打开新会话，调用 `$lierda-tirtc-product`：
+
+```bash
+node bin/xiaotai-device-builder.js install lierda
+```
+
+支持 `--client` 和 `--skills-dir`。安装只复制 Skill；运行随附脚本需要 Python 3.10+，实板串口操作还需要 pyserial。原厂 Windows 工具和匹配的固件按[板型指南](skills/lierda-tirtc-product/README.md#支持的烧录路径)单独准备。来源：[利尔达 TiRTC Skill 固定提交](https://github.com/tangeai/xiaotai-lierda/tree/8ea7209c9eabcd749405bce582b96a7de53b0b8c/skills/lierda-tirtc-product)。
 
 #### 项目文档
 
@@ -260,7 +271,7 @@ Codex：只有 exact identity 且 safe_registered_reuse=true 才复用板级包�
        会话切换和重连；旧固件的 HIL 结果不会继承给新固件。
 ```
 
-## 两个平台的工作流程
+## ESP32 和 Beken 的工作流程
 
 两种平台都遵循“先取证、再实现、最后实机验收”，但产物和工具链不同。
 
