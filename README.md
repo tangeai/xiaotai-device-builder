@@ -1,6 +1,6 @@
 # XiaoTai Device Builder
 
-XiaoTai Device Builder 用于把 ESP32-S3/ESP32-P4、BK7258/BK7259 和利尔达 EC718PM/EC718HM 开发板接入 TiRTC。输入可以只有开发板型号，也可以包含原理图、BSP、引脚表和外设示例。安装后的 Agent Skill 会先检查环境、整理有依据的硬件事实，再生成或移植独立工程并完成板级适配和编译。烧录和实机验证只有在开发者明确给出目标串口并授权后才会执行。
+XiaoTai Device Builder 用于把 ESP32-S3/ESP32-P4、BK7258/BK7259 和利尔达 EC718PM/EC718HM 开发板接入 TiRTC。输入可以只有开发板型号，也可以包含原理图、BSP、引脚表和外设示例。安装后的 Agent Skill 会先检查环境、整理有依据的硬件事实，再生成或移植独立工程并完成板级适配和编译。ESP32 和 Beken 的烧录和实机验证须由开发者明确给出目标串口并授权。利尔达按唯一匹配板或 USB 物理位置确认目标；烧录前须明确授权更新该板的应用区。
 
 ## npm 包迁移 / npm package migration
 
@@ -152,7 +152,7 @@ npx --yes xiaotai-device-builder@latest doctor beken \
 node bin/xiaotai-device-builder.js install lierda
 ```
 
-支持 `--client` 和 `--skills-dir`。安装只复制 Skill；运行随附脚本需要 Python 3.10+，实板串口操作还需要 pyserial。原厂 Windows 工具和匹配的固件按[板型指南](skills/lierda-tirtc-product/README.md#支持的烧录路径)单独准备。来源：[利尔达 TiRTC Skill 固定提交](https://github.com/tangeai/xiaotai-lierda/tree/8ea7209c9eabcd749405bce582b96a7de53b0b8c/skills/lierda-tirtc-product)。
+支持 `--client` 和 `--skills-dir`。安装只复制 Skill；运行脚本需要 Python 3.10+。使用原厂 CLI 烧录还需 Windows、pyserial 3.5 和[设备驱动](skills/lierda-tirtc-product/references/06-windows-portable-flash.md)。自动应用区更新要求已初始化的板、匹配的 1.7.0 底包与分区；分别按 [PM Lite / PM Pro（F6D_D）](skills/lierda-tirtc-product/references/12-pm-device-workflow.md) 或 [HM Pro（F9D_D）](skills/lierda-tirtc-product/references/11-f9-device-workflow.md) 核对。来源：[利尔达 TiRTC Skill 固定提交](https://github.com/tangeai/xiaotai-lierda/tree/8ea7209c9eabcd749405bce582b96a7de53b0b8c/skills/lierda-tirtc-product)。
 
 #### 项目文档
 
@@ -528,6 +528,9 @@ npx --yes xiaotai-device-builder@latest install esp32
 npx --yes xiaotai-device-builder@latest install esp32 --client gemini
 npx --yes xiaotai-device-builder@latest install beken
 npx --yes xiaotai-device-builder@latest install bk7258 --client gemini
+
+# 利尔达：在包含该 Skill 的仓库根目录运行
+node bin/xiaotai-device-builder.js install lierda --client gemini
 ```
 
 `beken`、`bk`、`bk7258`、`bk7259` 和 `xiaotai-beken-builder` 都会解析为同一
@@ -566,6 +569,7 @@ Cline 当前还需要在 `Settings → Features → Enable Skills` 中启用实�
 |---|---|
 | ESP32 Agent Skill | 上表中所选目录下的 `xiaotai-esp32-builder` |
 | Beken Agent Skill | 上表中所选目录下的 `xiaotai-beken-builder` |
+| 利尔达 Agent Skill | 上表中所选目录下的 `lierda-tirtc-product` |
 | 托管根目录 | `~/.tirtc-device-builder` |
 | Device Kit | `~/.tirtc-device-builder/kits/esp32s3/1.1.7` |
 | ESP-IDF | `~/.tirtc-device-builder/esp-idf-v5.5.4` |
