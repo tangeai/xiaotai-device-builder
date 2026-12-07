@@ -4,6 +4,7 @@ This project follows Semantic Versioning.
 
 ## 0.12.2
 
+- Integrate the `lierda-tirtc-product` Skill and CLI install target.
 - Add `references/xiaotai-firmware.md` to both `xiaotai-esp32-builder` and `xiaotai-beken-builder` and enforce them in package and tarball validation.
 - Sync ESP32, BK7258, video-orientation, and project-docs Skills with `tangeai/xiaotai` board manifests, TiRTC-Nano v2.6.3 mini contracts, directional WeChat VoIP presentation fields, runtime pitfalls, and unified BIN release verification rules.
 
