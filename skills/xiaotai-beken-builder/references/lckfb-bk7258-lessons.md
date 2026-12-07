@@ -1,13 +1,12 @@
 # LCKFB BK7258 XiaoTai lessons
 
-Use this case study for BK7258 XiaoTai/TiRTC ports and reviews. It distils the
-failures fixed in `lckfb-bk7258-xiaotai` through source commit `6ec080f`. These
-are gates, not a generic board profile: retain the decisions, but use the exact
-numbers only when the target matches the identity below.
+Use this historical case study for BK7258 XiaoTai/TiRTC ports and reviews. The
+original case notes cite LCKFB source through `6ec080f`. The board, SDK and
+media values below describe that artifact. For current LCKFB and MGKFB
+firmware, use the [firmware checkout workflow](xiaotai-firmware.md).
 
 ## Identity gate
 
-Current builds use `release/v3.1.1.10` at `398cab28b938e69ba2071a597daf00845dd080b6`.
 The following identity describes the historical artifact used for these lessons:
 
 - default LCKFB BK7258 board;
@@ -40,7 +39,7 @@ toolchain path and `beken-armino_SOURCE_DIR` must point inside the selected
 official checkout. Reject or clean a cache created by the local modified SDK;
 otherwise a nominally successful package can silently mix SDK implementations.
 
-## Board truth gate
+## Historical board evidence
 
 The demonstrated LCKFB board uses a 320x240 ST7789V2 SPI display in landscape,
 an active-low KEY on GPIO7, onboard microphone/speaker paths, an 8 MiB Flash and
@@ -113,7 +112,7 @@ descriptor returned for the operation that consumes it; apply any HTTP/WHIP
 normalization only when the pinned platform and TiRTC package require and test
 it. Do not generalize this case study into a universal plain-transport rule.
 
-## Media and capability gate
+## Historical media baseline and reusable checks
 
 Build an explicit matrix per product mode. The 2026-09-29 validated BK7258
 contract is:
@@ -125,7 +124,8 @@ contract is:
 | WeChat VoIP | audio 0, video 1 | audio 0, video 1 | G.711 A-law, 8 kHz mono; video not advertised here | protocol call-active state |
 
 These stream IDs are a product/platform contract, not universal TiRTC defaults.
-Verify them against the live profile API and official protocol before reuse.
+Verify them against the pinned profile API, current product media contract and
+board guide before reuse.
 Report the complete directional snapshot with `POST /v1/device/profile` before
 sessions and after authenticated reconnect. Sending the locally advertised
 stream does not imply subscribing to that same number: H5 publishes audio 10
@@ -173,7 +173,7 @@ Capability JSON must describe only implemented paths using fields accepted by
 the live profile API. A camera driver, an encoder block or TiRTC `on_video`
 callback alone does not justify bidirectional-video advertising.
 
-## Release gate
+## Checks for the historical configuration
 
 Require a host contract test plus artifact-bound HIL. At minimum verify:
 
@@ -226,8 +226,8 @@ Separate these layers before changing code:
 For room exit, require all three observable results: the leave API succeeds,
 local media closes, and the refreshed assignment is absent. A page transition
 alone does not prove that the device left the room. For contact shortcuts,
-verify the selected contact class as well as list position; a touch-home WeChat
-shortcut and a physical `contacts[0]` shortcut are distinct product intents.
+verify the selected contact class and ordering against the variant's current
+interaction profile.
 
 Lock each corrected business rule in the platform-neutral product tests and the
 adapter ordering in a board contract test. Use the repository's documented

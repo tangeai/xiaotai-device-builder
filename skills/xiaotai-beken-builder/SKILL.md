@@ -14,32 +14,17 @@ Read [architecture](references/architecture.md) when planning a new product or
 explaining the platform split and delivery stages.
 Read [BK probe research](references/bk-research.md) when selecting an SDK line,
 implementing a probe, or checking the primary-source basis for an API.
-Read [LCKFB BK7258 lessons](references/lckfb-bk7258-lessons.md) before porting
-XiaoTai/TiRTC to BK7258, reviewing a BK7258 product project, or accepting its
-build. Apply the gates to the target's evidence; copy the case-study constants
-only when its board, SDK and binary identities match.
 
 ## Working in the XiaoTai firmware repository
 
-In `tangeai/xiaotai`, read the checkout's `AGENTS.md` and `ARCHITECTURE.md`.
-Select the board and variant with `python3 tools/build.py --list-boards`; match
-the PCB and fitted peripherals against the manifest's Hardware IR or probe report.
-Run `python3 tools/build.py --validate`, then preview the selected native
-project with `python3 tools/build.py --board <id> --variant <variant> --dry-run`.
-Build by repeating that command without `--dry-run`.
-
-Read the selected board's SDK pin and apply its platform patches through the
-firmware build dispatcher. The standalone probe baseline below is for new
-ports. Preserve the board's calibration data when following its flashing guide.
-
-For media or buffering changes, follow `docs/product/MEDIA_CONTRACT.md`, replay
-the shared policy tests in `tools/tests/test_media_queue_policy.py`, and build
-each affected board. For UI or key behavior, use the interaction and layout
-profiles in the selected variant. Run `bash tools/check.sh` for behavior
-changes and record board-specific hardware checks separately.
+For `tangeai/xiaotai`, use the [firmware checkout workflow](references/xiaotai-firmware.md)
+to select LCKFB or MGKFB by physical board evidence and work on native builds,
+directional media, serial diagnostics and OTA. The standalone probe and
+integration sequence below applies to new ports or unresolved hardware facts.
 
 For protocol changes, pin `tangeai/tirtc-server-example` as well as the firmware
 revision. Read the matching spec under `thing-connect/`, including
+`device-call.md` for device calls, `device-voip.md` for WeChat,
 `device-room.md` for rooms and `device-recognition.md` for recognition.
 Check the public fields in `api-reference.md` and the corresponding service
 or Linux C simulator for the behavior under investigation.
@@ -137,11 +122,12 @@ when it is available. Then bind the pinned Beken TiRTC library/header and build
 contract. If no compatible Beken TiRTC binary exists, report `BLOCKED_SDK_ABI`;
 do not substitute an ESP32 archive or claim source compatibility.
 
-For BK7258 TiRTC product work, run the case-study gates for AP/CP ownership,
-toolchain and TLS ABI identity, clock/signing order, exact HTTP methods,
-asynchronous credential lifetime, failed-connection draining, internal-SRAM
-headroom and capability-report truthfulness. A successful link is not an ABI or
-runtime-media pass.
+For AP/CP ownership, ABI or SDK cache mismatches, startup/signing failures,
+asynchronous credential lifetime, failed-connection draining or internal SRAM
+pressure, read the historical
+[LCKFB BK7258 lessons](references/lckfb-bk7258-lessons.md). Verify the
+matching gates with the target's current archive, board evidence and media
+contract.
 
 ## 5. Build and verify
 

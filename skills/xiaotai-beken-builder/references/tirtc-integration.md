@@ -1,8 +1,10 @@
 # TiRTC integration on Beken
 
 Use this reference when moving from hardware diagnosis to XiaoTai business code.
-For BK7258, also read the artifact-derived
-[LCKFB lessons](lckfb-bk7258-lessons.md) and apply its release gates.
+For registered XiaoTai BK7258 boards, follow the
+[firmware checkout workflow](xiaotai-firmware.md) for the current media,
+build, and acceptance contract. Consult the historical
+[LCKFB lessons](lckfb-bk7258-lessons.md) for SDK cache, ABI and memory triage.
 
 ## Compatibility gate
 
@@ -12,9 +14,10 @@ stack and required callbacks. Record their versions and hashes. An ESP32 library
 is not portable evidence. When a compatible package is unavailable, hardware
 diagnosis can finish but business integration is `BLOCKED_SDK_ABI`.
 
-Compatibility includes TLS dependencies. Record the Mbed TLS ABI expected by
-the TiRTC archive and the exact archive/headers selected by the platform build;
-a successful static link still requires a device DTLS/WHIP handshake.
+Compatibility includes crypto dependencies and peer transport. Record the
+expected Mbed TLS ABI and linked archive/headers. After linking, verify
+signaling and a media connection with a peer and transport supported by that
+package. Test DTLS when the selected package and deployment use it.
 
 ## Stable/application boundary
 

@@ -12,26 +12,15 @@ past build as proof for a new artifact.
 
 ## Working in the XiaoTai firmware repository
 
-In `tangeai/xiaotai`, read the checkout's `AGENTS.md` and `ARCHITECTURE.md`.
-Select the board and variant with `python3 tools/build.py --list-boards`; match
-the PCB and fitted peripherals against the manifest's Hardware IR or probe report.
-Run `python3 tools/build.py --validate`, then preview the selected native
-project with `python3 tools/build.py --board <id> --variant <variant> --dry-run`.
-Build by repeating that command without `--dry-run`.
-
-Activate the firmware checkout's pinned ESP-IDF with
-`. tools/activate_esp_idf.sh` and verify `idf.py --version` before building.
-Use its target-specific TiRTC SDK. The standalone Device Kit has its own IDF
-and SDK pins; the Kit generation steps below apply to standalone projects.
-
-For media or buffering changes, follow `docs/product/MEDIA_CONTRACT.md`, replay
-the shared policy tests in `tools/tests/test_media_queue_policy.py`, and build
-each affected board. For UI or key behavior, use the interaction and layout
-profiles in the selected variant. Run `bash tools/check.sh` for behavior
-changes and record board-specific hardware checks separately.
+For an existing `tangeai/xiaotai` board, use the
+[firmware checkout workflow](references/xiaotai-firmware.md) for board selection,
+ESP-IDF/TiRTC compatibility, media changes, OTA and artifact delivery.
+The Device Kit generation and strict assessment below apply to standalone
+ports. Use the firmware checkout's build and acceptance gates for its boards.
 
 For protocol changes, pin `tangeai/tirtc-server-example` as well as the firmware
 revision. Read the matching spec under `thing-connect/`, including
+`device-call.md` for device calls, `device-voip.md` for WeChat,
 `device-room.md` for rooms and `device-recognition.md` for recognition.
 Check the public fields in `api-reference.md` and the corresponding service
 or Linux C simulator for the behavior under investigation.
