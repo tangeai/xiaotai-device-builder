@@ -1,22 +1,31 @@
 # BK7258 in the XiaoTai firmware checkout
 
 The paths below are relative to `tangeai/xiaotai`. The examples were checked at
-`b7ded74902cba660f9178838ffcee358a974cce2`. Read the selected revision's
-`AGENTS.md`, `ARCHITECTURE.md`, board guide and Hardware IR or probe.
+`main` (`b7ded74902cba660f9178838ffcee358a974cce2`) plus the BK7258 VoIP profile
+updates (`00460c9`, `7a8adb5`). Read the selected revision's `AGENTS.md`,
+`ARCHITECTURE.md`, board guide and Hardware IR or probe.
 
 ## Board identity and native build
 
 Run `python3 tools/build.py --list-boards` and `python3 tools/build.py --validate`.
 Preview `python3 tools/build.py --board <id> --variant <variant> --dry-run`.
 Both BK7258 boards use the pinned AVDK `release/v3.1.1.10` with project patches.
-Repeat without `--dry-run` for the selected native build. Read its board guide
-for release flags and record the actual SDK commit, TiRTC archive digest,
-board ID, build profile and AP/CP partition map. Retain application ownership
-on the AP and check both native build caches against the selected SDK.
+Repeat without `--dry-run` for the selected native build, adding `--release` for
+online release candidates (the default build profile is `development`). Read its
+board guide for release flags and record the actual SDK commit, TiRTC archive
+digest, board ID, build profile and AP/CP partition map. Retain application
+ownership on the AP and check both native build caches against the selected SDK.
 Read `platforms/beken/third_party/tirtc/manifest/build-info.env` before testing
 peer compatibility. The baseline TiRTC Nano 2.6.3 Mini is TGTRP-only with
 SCTP, SSL and DTLS disabled. Validate the configured TiRTC/WHIP peer transport
 separately from SDK WebClient HTTPS and its certificate policy.
+
+Consult `docs/development/pitfalls.md` before changing concurrency, room
+signaling or touch/PTT input. On BK7258, C11 close-handoff atomics in
+`platforms/beken/runtime/src/xiaotai_tirtc.c` must remain in
+`.sram_spinlock_section` to satisfy the Cortex-M33 exclusive-monitor memory
+region constraint, and PTT release delivery must not rely on a bounded control
+queue alone (`test_bk_ptt_release_delivery.py`, `test_bk_touch_release_poll.py`).
 
 | Board | Source baseline | Evidence to check |
 |---|---|---|
@@ -36,14 +45,19 @@ preservation.
 
 Use `docs/product/MEDIA_CONTRACT.md` and the pinned server protocol for the
 current directional profile. Both BK boards report H.264 WeChat uplink on
-stream 1 and `down_video_mt=none` for legacy mini-program compatibility.
+stream 1, `down_video_mt=none`, legacy `screen_width=1` and `screen_height=1`
+for uplink-only video compatibility, plus `aspect_ratio=4/3` (`1.3333333333`)
+and `object_fit=contain` (`XIAOTAI_VOIP_CONTAIN=1`). Keep board- and
+scene-specific `camera_rotation` aligned with the native AP `CMakeLists.txt`
+(`lckfb-bk7258`: H5 `90`, VoIP `0`; `mgkfb-bk7258`: H5 `0`, VoIP `90`).
 Both directions of 8 kHz A-law audio use stream 0. On incoming and outgoing
 WeChat signaling, only `wx_room_type=video` enables the camera after call
 activation. Voice, missing and unknown values select audio. Check the exact
 profile serialization in `xiaotai_platform_client.c`. MGKFB sends an empty
 `profiles.call` object to clear previously reported device-call support.
 For LCKFB device calls, verify both parties' audio subscriptions and
-generation-gated receive/cleanup. (Sources: `43c4307`, `1659a51`, `90de8ed`.)
+generation-gated receive/cleanup. (Sources: `43c4307`, `1659a51`, `90de8ed`,
+`00460c9`, `7a8adb5`.)
 
 The documented AI path sends 16 kHz A-law and plays 16 kHz Opus with the actual
 DAC PCM used as the AEC reference. The documented LCKFB 8 kHz call paths run
@@ -87,8 +101,10 @@ offer routing by board model, chip and firmware family. The family is shared
 across boards at this baseline. Verify the offer advances the product version,
 or the build number within the same version. Check staged readback and digest,
 idle admission and the final commit of a valid RBL header. For deployment,
-verify the metadata source and the RBL's board identity independently of the
-returned digest. Keep the board's USB recovery image for failed boot. In-place
+note that the pinned SDK WebClient TLS (`tls_connect.h`) disables CA
+verification by default; verify the metadata source and the RBL's board
+identity independently of the returned digest. Keep the board's USB recovery
+image for failed boot. In-place
 install has no previous application slot to fall back to. Power-loss recovery
 during CP/AP replacement requires board-specific evidence.
 
