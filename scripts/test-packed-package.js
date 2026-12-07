@@ -138,6 +138,7 @@ try {
   assert.match(platforms.stdout, /esp32\s+xiaotai-esp32-builder/);
   assert.match(platforms.stdout, /beken\s+xiaotai-beken-builder/);
   assert.match(platforms.stdout, /docs\s+xiaotai-project-docs/);
+  assert.match(platforms.stdout, /lierda\s+lierda-tirtc-product/);
 
   const clients = run(process.execPath, [cli, "clients"]);
   for (const client of [
@@ -201,6 +202,17 @@ try {
     ),
     true,
   );
+
+  run(process.execPath, [cli, "install", "lierda", "--skills-dir", skillsDir]);
+  const lierdaSkill = join(skillsDir, "lierda-tirtc-product");
+  for (const relative of [
+    "scripts/pm_board.py",
+    "scripts/f9_board.py",
+    "assets/vendor/manifest.json",
+    "references/11-f9-device-workflow.md",
+  ]) {
+    assert.ok(existsSync(join(lierdaSkill, relative)), relative);
+  }
 
   const docsSkillsDir = join(temporary, "docs-skills");
   run(process.execPath, [

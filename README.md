@@ -1,6 +1,6 @@
 # XiaoTai Device Builder
 
-XiaoTai Device Builder 用于把 ESP32-S3/ESP32-P4 和 BK7258/BK7259 开发板接入 TiRTC。输入可以只有开发板型号，也可以包含原理图、BSP、引脚表和外设示例。安装后的 Agent Skill 会先检查环境、整理有依据的硬件事实，再生成或移植独立工程并完成板级适配和编译。烧录和实机验证只有在开发者明确给出目标串口并授权后才会执行。
+XiaoTai Device Builder 用于把 ESP32-S3/ESP32-P4、BK7258/BK7259 和利尔达 EC718PM/EC718HM 开发板接入 TiRTC。输入可以只有开发板型号，也可以包含原理图、BSP、引脚表和外设示例。安装后的 Agent Skill 会先检查环境、整理有依据的硬件事实，再生成或移植独立工程并完成板级适配和编译。ESP32 和 Beken 的烧录和实机验证须由开发者明确给出目标串口并授权。利尔达按唯一匹配板或 USB 物理位置确认目标；烧录前须明确授权更新该板的应用区。
 
 ## npm 包迁移 / npm package migration
 
@@ -36,12 +36,13 @@ Install each Skill you use with the new package, for example `npx --yes xiaotai-
 
 ## 支持的 Skill
 
-当前仓库提供两个平台 Skill 和一个项目文档 Skill：
+当前仓库提供三个平台 Skill 和一个项目文档 Skill：
 
 | Skill | 平台 | 主要用途 |
 |---|---|---|
 | `xiaotai-esp32-builder` | ESP32-S3 / ESP32-P4、ESP-IDF 5.5.x | 板型识别、Hardware IR、工程生成/移植、H5/AI/设备互呼/微信 VoIP、AEC 门禁、编译烧录和分层验收 |
 | `xiaotai-beken-builder` | BK7258 / BK7259、Beken Armino | 运行时硬件探测、显示/触摸/音频/内存能力判定、小钛业务移植与实机验收 |
+| [`lierda-tirtc-product`](skills/lierda-tirtc-product/SKILL.md) | 利尔达 EC718PM Lite / PM Pro、EC718HM Pro | 按原理图接入 TiRTC、核对底包与分区、应用区烧录与读回、串口和音视频故障定位 |
 | `xiaotai-project-docs` | TiRTC / 小钛多开发板项目 | 快速体验、架构、贡献、板卡、构建烧录和音视频参数文档；中文版确认后同步英文版 |
 
 BK7258 多媒体项目固定从 Beken 官方 Gitee `bk_avdk_smp` 的
@@ -142,6 +143,16 @@ npx --yes xiaotai-device-builder@latest doctor beken \
 
 其中 BK7258 的公开基准应是 `release/v3.1.1.10`、commit
 `398cab28b938e69ba2071a597daf00845dd080b6`。
+
+#### 利尔达
+
+在本仓库运行以下命令安装 Skill；安装后打开新会话，调用 `$lierda-tirtc-product`：
+
+```bash
+node bin/xiaotai-device-builder.js install lierda
+```
+
+支持 `--client` 和 `--skills-dir`。安装只复制 Skill；运行脚本需要 Python 3.10+。使用原厂 CLI 烧录还需 Windows、pyserial 3.5 和[设备驱动](skills/lierda-tirtc-product/references/06-windows-portable-flash.md)。自动应用区更新要求已初始化的板、匹配的 1.7.0 底包与分区；分别按 [PM Lite / PM Pro（F6D_D）](skills/lierda-tirtc-product/references/12-pm-device-workflow.md) 或 [HM Pro（F9D_D）](skills/lierda-tirtc-product/references/11-f9-device-workflow.md) 核对。来源：[利尔达 TiRTC Skill 固定提交](https://github.com/tangeai/xiaotai-lierda/tree/8ea7209c9eabcd749405bce582b96a7de53b0b8c/skills/lierda-tirtc-product)。
 
 #### 项目文档
 
@@ -260,7 +271,7 @@ Codex：只有 exact identity 且 safe_registered_reuse=true 才复用板级包�
        会话切换和重连；旧固件的 HIL 结果不会继承给新固件。
 ```
 
-## 两个平台的工作流程
+## ESP32 和 Beken 的工作流程
 
 两种平台都遵循“先取证、再实现、最后实机验收”，但产物和工具链不同。
 
@@ -517,6 +528,9 @@ npx --yes xiaotai-device-builder@latest install esp32
 npx --yes xiaotai-device-builder@latest install esp32 --client gemini
 npx --yes xiaotai-device-builder@latest install beken
 npx --yes xiaotai-device-builder@latest install bk7258 --client gemini
+
+# 利尔达：在包含该 Skill 的仓库根目录运行
+node bin/xiaotai-device-builder.js install lierda --client gemini
 ```
 
 `beken`、`bk`、`bk7258`、`bk7259` 和 `xiaotai-beken-builder` 都会解析为同一
@@ -555,6 +569,7 @@ Cline 当前还需要在 `Settings → Features → Enable Skills` 中启用实�
 |---|---|
 | ESP32 Agent Skill | 上表中所选目录下的 `xiaotai-esp32-builder` |
 | Beken Agent Skill | 上表中所选目录下的 `xiaotai-beken-builder` |
+| 利尔达 Agent Skill | 上表中所选目录下的 `lierda-tirtc-product` |
 | 托管根目录 | `~/.tirtc-device-builder` |
 | Device Kit | `~/.tirtc-device-builder/kits/esp32s3/1.1.7` |
 | ESP-IDF | `~/.tirtc-device-builder/esp-idf-v5.5.4` |

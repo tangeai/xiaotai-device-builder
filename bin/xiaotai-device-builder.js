@@ -49,6 +49,14 @@ const PLATFORMS = new Map([
     },
   ],
   [
+    "lierda",
+    {
+      aliases: new Set(["lierda", "lierda-tirtc-product"]),
+      skill: "lierda-tirtc-product",
+      summary: "EC718PM Lite / PM Pro / EC718HM Pro",
+    },
+  ],
+  [
     "docs",
     {
       aliases: new Set(["docs", "documentation", "xiaotai-project-docs"]),
@@ -73,6 +81,7 @@ Usage:
 Install targets:
   esp32       ESP32-S3 / ESP-IDF 5.5.x
   beken       BK7258 / BK7259 / Beken Armino
+  lierda      EC718PM Lite / PM Pro / EC718HM Pro
   docs        TiRTC / XiaoTai project documentation
 
 Examples:
@@ -283,19 +292,19 @@ function main(args) {
     return fail(`unsupported platform: ${identifier}; run "list" to see options`);
   }
 
+  if (
+    (command === "doctor" || command === "boards") &&
+    (platform.name === "docs" || platform.name === "lierda")
+  ) {
+    return fail(`${command} is not available for target: ${platform.name}`);
+  }
   if (command === "doctor") {
-    if (platform.name === "docs") {
-      return fail("doctor is not available for target: docs");
-    }
     if (identifier === "bk7258" || identifier === "bk7259") {
       return runDoctor(platform, [...rest, "--target", identifier]);
     }
     return runDoctor(platform, rest);
   }
   if (command === "boards") {
-    if (platform.name === "docs") {
-      return fail("boards is not available for target: docs");
-    }
     return runBoardRegistry(platform, rest);
   }
   if (command === "setup") {
