@@ -1,6 +1,6 @@
 {
   "name": "xiaotai-device-builder",
-  "version": "0.12.1",
+  "version": "0.12.2",
   "description": "Codex workflows for building, validating, and documenting TiRTC device firmware across supported chip platforms.",
   "author": {
     "name": "TangeAI",
