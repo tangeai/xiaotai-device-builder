@@ -58,8 +58,9 @@ ESP32 implementation and a pinned `tirtc-server-example` commit for server
 protocols and non-ESP32 simulators. Cloning is an external write and requires
 user authorization. Do not track a moving default branch as build evidence.
 
-For a board in the XiaoTai firmware repository, select its P4 manifest and use
-the build dispatcher described in the Skill. For a standalone P4 project,
+For a board in the XiaoTai firmware repository, follow the
+[firmware checkout workflow](xiaotai-firmware.md) for its board and SDK pins.
+For a standalone P4 project,
 use the P4 source and RISC-V toolchain:
 
 1. From this builder repository, change into `kit-src/`. A downloadable Kit

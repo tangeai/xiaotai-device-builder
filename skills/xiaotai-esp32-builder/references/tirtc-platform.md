@@ -90,10 +90,12 @@ drop a requested feature or call it verified.
 
 ## ESP32 targets
 
-The current managed generator and Device Kit automate ESP32-S3. ESP32-P4 requires
-a distinct target-specific SDK package. P4 needs ESP-IDF 5.5.4, matching
-RISC-V toolchain/build contract, PSRAM, and an evidenced network path such as
-ESP-Hosted with C6/C61 or Ethernet. P4 and S3 archives are not interchangeable.
+The current managed generator and Device Kit automate ESP32-S3. The standalone
+P4 reference requires ESP-IDF 5.5.4 and its own TiRTC package and RISC-V
+toolchain. For a board in `tangeai/xiaotai`, follow the
+[firmware checkout workflow](xiaotai-firmware.md) and select the SDK against
+the board manifest and silicon revision. Check P4 PSRAM and the actual network
+path, such as ESP-Hosted with C6/C61 or Ethernet.
 
 Use FreeRTOS tasks, bounded queues and explicit memory capabilities. PSRAM is
 suitable for large media, fixed pools and eligible background stacks; internal

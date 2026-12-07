@@ -211,6 +211,7 @@ def validate_skills(errors: list[str]) -> None:
                 "references/board-knowledge.md",
                 "references/firmware-delivery.md",
                 "references/product-controls.md",
+                "references/xiaotai-firmware.md",
             ):
                 if not (skill_dir / relative).is_file():
                     error(errors, f"{skill_dir.relative_to(ROOT)} is missing {relative}")
@@ -226,6 +227,7 @@ def validate_skills(errors: list[str]) -> None:
                 "references/capability-rules.md",
                 "references/tirtc-integration.md",
                 "references/lckfb-bk7258-lessons.md",
+                "references/xiaotai-firmware.md",
             ):
                 if not (skill_dir / relative).is_file():
                     error(errors, f"{skill_dir.relative_to(ROOT)} is missing {relative}")
