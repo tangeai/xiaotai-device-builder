@@ -14,9 +14,15 @@ P4, the silicon revision. The M5Stack CoreS3-Lite variant is `ili9342c` at this
 baseline. Use the variant's interaction and layout profiles for UI and keys.
 
 Activate with `. tools/activate_esp_idf.sh`, verify `idf.py --version` against
-the manifest, and repeat the preview command without `--dry-run` to build.
-The two S3 projects and Waveshare P4 use ESP-IDF 6.1.1 here. The standalone
-Device Kit keeps its separate 5.5.4 toolchain and TiRTC packages.
+the manifest, and repeat the preview command without `--dry-run` to build (add
+`--release` for online release candidates). The two S3 projects and Waveshare
+P4 use ESP-IDF 6.1.1 here. The standalone Device Kit keeps its separate 5.5.4
+toolchain and TiRTC packages. Read each target's
+`platforms/esp-idf/third_party/tirtc/*/manifest/build-info.env` before testing
+peer transport compatibility: the checkout's ESP32-S3 and ESP32-P4 packages are
+TiRTC-Nano `v2.6.3 mini` (`tgtrp-only`, `SCTP`/`SSL`/`DTLS` disabled, bundled
+Mbed TLS 3.2.1; the S3 archive is built on ESP-IDF 6.0.3 while the app builds
+on 6.1.1).
 
 On Waveshare P4, compare the chip revision, effective sdkconfig, SDK manifest
 and linked archive. PCB V1.0 and chip revision are independent. At this
@@ -66,14 +72,21 @@ wiring and both ends' firmware, with fresh network and media validation.
 Read `docs/product/MEDIA_CONTRACT.md` and the pinned server protocol. Verify
 the serialized `POST /v1/device/profile` payload and actual subscriptions.
 Stream and device-call directional codec fields use arrays. WeChat VoIP uses
-strings. The two S3 boards send MJPEG on WeChat video stream 1 and explicitly
-report `down_video_mt=none` for legacy mini-program call setup. P4 sends H.264
-and receives MJPEG. For both incoming and outgoing WeChat signaling, only
-`wx_room_type=video` enables the available video directions. Voice, missing
-and unknown values select audio. Check both directions of A-law audio on
-stream 0. The two S3 boards support audio-only device calls. When validating
-device calls, confirm local subscriptions to the peer and remote subscription
-gating of each send path independently. Save first-packet and teardown evidence.
+strings. The two S3 boards send MJPEG on WeChat video stream 1 and report
+`screen_width=320`, `screen_height=240`, `down_video_mt=none`,
+`aspect_ratio=1.3333333333`, `object_fit=contain`, and board-specific
+`camera_rotation` (`lckfb-esp32s3`: 270°; `m5stack-cores3-lite`: H5 180°, VoIP
+90°). P4 sends H.264 on stream/VoIP and MJPEG on device calls, and receives
+MJPEG on device calls and WeChat VoIP (`screen_width=640`, `screen_height=480`,
+`camera_rotation=180`, `down_video_rotation=0`, `aspect_ratio=0.75`,
+`object_fit=contain`, `video_res_mode=fit_screen`, with local 90° clockwise
+rotation of WeChat downlink MJPEG independent of uplink `camera_rotation`). For
+both incoming and outgoing WeChat signaling, only `wx_room_type=video` enables
+the available video directions. Voice, missing and unknown values select audio.
+Check both directions of A-law audio on stream 0. The two S3 boards support
+audio-only device calls. When validating device calls, confirm local
+subscriptions to the peer and remote subscription gating of each send path
+independently. Save first-packet and teardown evidence.
 (Sources: `43c4307`, `1659a51`, `90de8ed`.)
 
 For missing syllables or compressed pauses, inspect
@@ -96,8 +109,14 @@ project's `tools/test_voip_profile.py`. Follow the checkout's test workflow and
 run `bash tools/check.sh` for behavior changes. Shared media changes require
 affected native builds, including Beken when the policy changes there.
 Verify actual call directions, first audio/video frames, weak-network
-recovery and mode-specific AEC on hardware. Use `docs/development/SERIAL_COMMANDS.md`
-for version, status, and commands applicable to the selected board.
+recovery and mode-specific AEC on hardware. Use `docs/development/SERIAL_COMMANDS.md` for version, status, and commands
+applicable to the selected board. Check `docs/development/pitfalls.md` before
+changing unbind, MQTT readiness, wake-ack audio admission, or room signaling:
+NVS unbind erase (`runtime_config_clear_tirtc()`) must run on an internal-RAM
+stack task rather than a PSRAM stack (`test_unbind_flash_stack.py`), MQTT
+online requires SUBACK on both command and notification subscriptions
+(`test_esp_signal_recovery.py`), and wake-ack preroll admission is token-gated
+(`test_wake_ack_overlap.py`, `test_wake_audio_boundary.py`).
 
 ## Firmware delivery and OTA
 
@@ -105,8 +124,11 @@ Read `docs/development/release-policy.md` before building or delivering a
 candidate. Use `python3 tools/package_validation_firmware.py --board <id> --variant <variant>`
 after the native build. Deliver from `output/validation/<version>-candidate/<board-id>/`
 with the package manifest, source and build identity, and artifact digests.
-Record the application BIN and ELF identities for boot/HIL correlation. The
-public complete image is the merged BIN, assembled from the selected native
+Record the application BIN and ELF identities for boot/HIL correlation. Note
+that `package_validation_firmware.py` leaves `source_commit` empty for ESP
+packages and records the current HEAD separately as `packaging_source_commit`
+(`test_esp_package_identity.py`), because binary identity does not prove source
+commit provenance. The public complete image is the merged BIN, assembled from the selected native
 build's `flasher_args.json` at base `0x0`, including P4 OTA initialization data.
 That complete USB image overwrites NVS in the intervening ranges. Plan to
 configure Wi-Fi and bind again after flashing it.

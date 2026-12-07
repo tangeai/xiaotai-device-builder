@@ -1,6 +1,6 @@
 {
   "name": "xiaotai-device-builder",
-  "version": "0.12.1",
+  "version": "0.12.2",
   "description": "Install and run XiaoTai device-development Agent Skills across popular coding clients.",
   "license": "MIT",
   "author": {

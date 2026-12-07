@@ -14,9 +14,14 @@ area when the repository defines one.
 For `tangeai/xiaotai`, match the board ID and variant in `boards/` to its guide
 in `docs/boards/`. Use that guide for supported call modes, flash images and
 toolchain requirements. For release or download updates, use
-`docs/development/release-policy.md` and `.github/release_notes_template.md`.
-Verify each board/variant BIN, checksum and validation scope against the release.
-Pair Chinese pages with their existing English counterparts. For public protocol
+`docs/development/release-policy.md` and `.github/release_notes_template.md`:
+publish one raw BIN per board/variant (`_merged.bin` or `_all-app.bin`, no
+firmware ZIPs), verify each asset's GitHub `digest` (`sha256:...`) and byte
+size against the local manifest (re-downloading only when GitHub omits a
+digest), and check public download links with unauthenticated HTTP HEAD
+requests. Follow `CONTRIBUTING.md` for the curated bilingual translation scope
+(pair listed Chinese pages with their English counterparts; keep internal
+`docs/product/` and historical/test logs untranslated). For public protocol
 fields, verify the matching revision of `tangeai/tirtc-server-example` under
 `thing-connect/`; use the firmware board guide to establish device support.
 

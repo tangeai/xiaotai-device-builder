@@ -49,16 +49,19 @@ from a peer P4's software H264 decode limits.
 
 ## WeChat profile contract
 
-Checked 2026-09-07 against the primary
+Checked against `tangeai/tirtc-server-example`
 [profile API](https://github.com/tangeai/tirtc-server-example/blob/main/thing-connect/api-reference.md#post-v1voipdeviceprofile)
-and [VoIP guide](https://github.com/tangeai/tirtc-server-example/blob/main/thing-connect/device-voip.md).
-These URLs track main: pin/recheck the selected platform revision before a
-new integration. Do not infer protocol absence from an older board example.
+and [VoIP guide](https://github.com/tangeai/tirtc-server-example/blob/main/thing-connect/device-voip.md),
+and cross-checked with `tangeai/xiaotai`'s unified `POST /v1/device/profile`
+(`profiles.voip`). These URLs track main: pin/recheck the selected platform
+revision before a new integration. Do not infer protocol absence from an older
+board example.
 
 | Field | Boundary / constraint |
 | --- | --- |
-| `screen_width`, `screen_height` | Actual device display region, not uplink coded dimensions |
+| `screen_width`, `screen_height` | Actual device display region, not uplink coded dimensions; uplink-only video boards (`down_video_mt=none`) may still report legacy placeholder dimensions (e.g., `1x1` on BK7258) when mini-program call setup requires them |
 | `camera_rotation` | Additional clockwise mini-program UI angle, one of 0/90/180/270; default 0 |
+| `down_video_rotation` | Downlink video rotation reported independently of uplink `camera_rotation` (e.g., `0` on Waveshare P4) |
 | `aspect_ratio` | Device video's width/height, positive; default 4/3 can be wrong for portrait output |
 | `hor_mirror`, `vert_mirror` | Mini-program horizontal/vertical reflection; defaults false |
 | `object_fit` | Mini-program `fill` or `contain`; default fill |
