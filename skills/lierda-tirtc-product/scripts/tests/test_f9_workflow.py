@@ -2,6 +2,8 @@
 from contextlib import redirect_stdout
 import hashlib
 import io
+import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -69,8 +71,16 @@ class WorkflowTests(unittest.TestCase):
                 calls.clear()
                 self.assertNotEqual(0, board.main([*argv,'--work-dir',str(root/'denied'),'--execute']))
                 self.assertEqual(calls,[])
-                self.assertEqual(0,board.main([*argv,'--work-dir',str(root/'apply'),'--execute','--user-request','fixture approval']))
-                self.assertEqual(calls,['prepare','select','enter','prepare','write','version','capture'])
+                work = root / 'apply'
+                code = board.main([*argv, '--work-dir', str(work), '--execute', '--user-request', 'fixture approval'])
+                if os.name == 'nt':
+                    self.assertEqual(0, code)
+                    self.assertEqual(calls, ['prepare','select','enter','prepare','write','version','capture'])
+                else:
+                    self.assertEqual(1, code)
+                    result = json.loads((work / 'result.json').read_text(encoding='utf-8'))
+                    self.assertEqual('Vendor flashing is Windows-only.', result['reason'])
+                    self.assertEqual(calls, [])
 
     def test_old_application_is_not_accepted_after_restart(self):
         with patch.object(board.entry, 'read_f9_version', return_value='F9D_D_V0101-1.7.0_appVprevious'):
